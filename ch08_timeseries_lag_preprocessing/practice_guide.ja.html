@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="ja"><head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "practice_guide.html", "en": "practice_guide.en.html", "zh": "practice_guide.zh.html", "ja": "practice_guide.ja.html", "uz": "practice_guide.uz.html", "ru": "practice_guide.ru.html", "vi": "practice_guide.vi.html"}, "cur": "ja", "auto": true, "key": "ai_for_cement_produce_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Practice guide — finding the lag · soft sensor</title>
+<meta name="description" content="AI-based cement process optimization, Weeks 8·9 practice guide v1.1 — find lags and build a soft sensor cell by cell in Colab, download data and open the notebook directly.">
+<meta property="og:title" content="Practice guide — finding the lag · soft sensor"><meta property="og:image" content="https://adminmrobo.github.io/AI_for_cement_produce/ch08_timeseries_lag_preprocessing/img/COVER_og.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#13141f;--panel:#1c1e2d;--panel2:#25283a;--rule:#363a52;--text:#eceaf3;--muted:#9d9bb8;--gfp:#5ee39c;--amber:#f1b646;--info:#82b8ff;--eye:#f0604d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.8}
+h1,h2,h3,p,li,td{word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--info)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+header{padding:44px 0 28px;border-bottom:1px solid var(--rule);background:linear-gradient(160deg,#1b1533,#13141f)}
+.eyebrow{color:var(--gfp);font-weight:700;font-size:14px}
+h1{font-size:clamp(26px,4.4vw,42px);line-height:1.2;margin:.2em 0 .3em}
+.lead{color:#d7d5e6;max-width:760px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0 6px}
+.dl a{display:block;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--text)}
+.dl a:hover{border-color:var(--gfp)}
+.dl b{display:block;color:var(--gfp)}.dl a.pri{border-color:rgba(94,227,156,.7);background:rgba(94,227,156,.08)}
+.dl small{color:var(--muted);font-size:13.5px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+nav.toc a{font-size:13.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--panel2);color:#d7d5e6;text-decoration:none}
+main{padding:20px 0 60px}
+main h2{font-size:clamp(20px,2.8vw,26px);margin:48px 0 10px;padding-top:10px;border-top:1px solid var(--rule)}
+main h3{font-size:18px;margin:28px 0 8px}
+main p strong{color:var(--amber)}
+blockquote{margin:12px 0;padding:8px 14px;background:rgba(130,184,255,.07);border-left:3px solid var(--info);border-radius:8px}
+blockquote p{margin:.3em 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--panel2);border-radius:5px;padding:1px 5px}
+.code{position:relative;margin:10px 0 16px}
+.code pre{margin:0;background:#0f1019;border:1px solid var(--rule);border-radius:12px;padding:14px 16px;overflow-x:auto;line-height:1.55}
+.code pre code{background:none;padding:0;color:#cfe8ff;font-size:13.5px}
+.cp{position:absolute;top:8px;right:8px;background:var(--panel2);color:var(--text);border:1px solid var(--rule);border-radius:999px;padding:3px 12px;font:inherit;font-size:13px;cursor:pointer}
+.cp.ok{border-color:var(--gfp);color:var(--gfp)}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+th,td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:500;background:var(--panel2)}
+hr{border:0;border-top:1px dashed var(--rule);margin:28px 0}
+.fix{background:rgba(240,96,77,.08);border:1px solid rgba(240,96,77,.5);border-radius:14px;padding:12px 16px;margin:16px 0}
+.fix b{color:#ff9d90}
+footer{padding:24px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--rule)}
+</style><!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --><!-- lab-kg:head -->
+<meta name="citation_title" content="Practice guide — finding the lag · soft sensor">
+<meta name="dc.title" content="Practice guide — finding the lag · soft sensor">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="AIを活用したセメント工程の最適化">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="practice_guide.html"><link rel="alternate" hreflang="en" href="practice_guide.en.html"><link rel="alternate" hreflang="zh-CN" href="practice_guide.zh.html"><link rel="alternate" hreflang="ja" href="practice_guide.ja.html"><link rel="alternate" hreflang="uz" href="practice_guide.uz.html"><link rel="alternate" hreflang="ru" href="practice_guide.ru.html"><link rel="alternate" hreflang="vi" href="practice_guide.vi.html"><link rel="alternate" hreflang="x-default" href="practice_guide.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<header><div class="wrap">
+  <p style="margin:0 0 6px;font-size:14px"><a href="../" style="color:var(--gfp);text-decoration:none">← Lecture index</a> · <a href="index.html" style="color:var(--gfp);text-decoration:none">Week 8 index</a> · <a href="../ch09_soft_sensor_validation/" style="color:var(--gfp);text-decoration:none">Week 9 index</a></p>
+  <div class="eyebrow">AI-based cement process optimization · Week 8 · Week 9 practice</div>
+  <h1>Practice guide — finding the lag · soft sensor</h1>
+  <p class="lead">Follow along by copying and running cells one at a time in Google Colab. The easiest way is "Open directly in Colab" below. The notebook reads the data directly from the lecture site, so you don't need to upload it.</p>
+  <div class="dl">
+    <a class="pri" href="https://colab.research.google.com/github/adminmrobo/AI_for_cement_produce/blob/main/ch08_timeseries_lag_preprocessing/practice_guide.ipynb" target="_blank" rel="noopener"><b>▶ Colabですぐ開く</b><small>ノートブックが開いたら上から Shift+Enter</small></a>
+    <a href="practice_guide.ipynb" download><b>⬇ ノートブックをダウンロード</b><small>practice_guide.ipynb · Colab・Jupyterで開く</small></a>
+    <a href="data/cement-practice-data.csv" download><b>⬇ データをダウンロード</b><small>cement-practice-data.csv · 4,320行 · ネットがつながらないとき</small></a>
+    <a href="docs/practice-guide_v1.1_fixed.md" download><b>⬇ ガイド原文（md）</b><small>v1.1修正版 · セルの順序どおり</small></a>
+  </div>
+  <div class="fix"><b>What changed in v1.1</b> — Cell 2: read by URL without upload · Cell 6: shift first on the 1-min table, then select quality rows (37-min correlation 0.048 → 0.998) · Cell 13: find the test start by position (6 training rows → 206). Full table at the bottom.</div>
+  <p class="lead" style="font-size:15px">Original before fixes: <a href="docs/practice-guide_v1.0_original.md" download>v1.0 original md</a><br>Explainer pages: <a href="process_lag.html">Week 8 "Why does quality change later after we change the temperature?"</a> · <a href="../ch09_soft_sensor_validation/soft_sensor.html">Week 9 "Can we know quality without waiting for the test result?"</a></p>
+  <nav class="toc" aria-label="Guide contents"><a href="#s1">1. Requirements</a><a href="#s2">2. Start: import libraries and load data</a><a href="#s3">3. Tidy the time column (linked to slide 22)</a><a href="#s4">4. Lag search: let's find the 37 minutes (linked to slides 13–16)</a><a href="#s5">5. Check operating state (linked to slides 17–20)</a><a href="#s6">6. Make lag variables (linked to slides 29–30)</a><a href="#s7">7. Train soft sensor + compare two splits (linked to slides 33–47)</a><a href="#s8">8. How to state the results</a><a href="#s9">9. Prompt examples for asking AI to make a notebook</a><a href="#s10">What changed in v1.1 (2026-11-10, author confirmation needed)</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<blockquote>
+<p>This guide is for following the practice slides of the lecture (slides 21–23, 45–47).
+Copy and run it cell by cell in Google Colab. The code proceeds line by line in order with <strong>no functions (def) and no loops (for)</strong>.
+All data is <strong>educational fictional data</strong>. It is not real plant figures, and result values may vary slightly by execution environment.</p>
+</blockquote>
+<hr />
+<h2 id="s1">1. Requirements</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cement-practice-data.csv</code></td>
+<td>Practice data file. Cell 2 reads it directly from the lecture site, so you don't need to download it separately (if internet is blocked, download and upload with cell 2-B)</td>
+</tr>
+<tr>
+<td>Google Colab</td>
+<td>Access colab.research.google.com and create a new notebook</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What's in the data (variable dictionary)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>変数</th>
+<th>意味</th>
+<th>Unit</th>
+<th>Recording interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>time</code></td>
+<td>Measurement time</td>
+<td>—</td>
+<td>1 min</td>
+</tr>
+<tr>
+<td><code>kiln_temp</code></td>
+<td>Kiln temperature</td>
+<td>°C</td>
+<td>1 min</td>
+</tr>
+<tr>
+<td><code>o2_pct</code></td>
+<td>Oxygen in gas</td>
+<td>%</td>
+<td>1 min</td>
+</tr>
+<tr>
+<td><code>mill_kwh</code></td>
+<td>Grinding power</td>
+<td>kWh/t</td>
+<td>5 min (otherwise blank)</td>
+</tr>
+<tr>
+<td><code>operation_state</code></td>
+<td>Operating state</td>
+<td>RUN / STOP / STARTUP</td>
+<td>1 min</td>
+</tr>
+<tr>
+<td><code>quality_index</code></td>
+<td>Educational early quality index</td>
+<td>points</td>
+<td>15 min (otherwise blank)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Two important distinctions</strong></p>
+<ul>
+<li>Rows where <code>quality_index</code> is blank mean <strong>not measured</strong>, not poor quality.</li>
+<li>Hidden setting in this data: during stable operation (RUN), there is a delay of <strong>about 37 minutes</strong> before temperature changes appear in the quality signal. This is a simulation assumption, not a real plant — the goal of the practice is <em>to find this value from the data</em>.</li>
+</ul>
+<hr />
+<h2 id="s2">2. Start: import libraries and load data</h2>
+<p><strong>Cell 1 — Libraries</strong></p>
+<div class="code"><button class="cp" data-c="c1" aria-label="Copy code">コピー</button><pre id="c1"><code>import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error
+</code></pre></div>
+<p><strong>Cell 2 — Load data (directly by URL)</strong></p>
+<p>Reads directly from the lecture site, no upload needed.</p>
+<div class="code"><button class="cp" data-c="c2" aria-label="Copy code">コピー</button><pre id="c2"><code>DATA_URL = &quot;https://adminmrobo.github.io/AI_for_cement_produce/ch08_timeseries_lag_preprocessing/data/cement-practice-data.csv&quot;
+df = pd.read_csv(DATA_URL)
+print(df.shape)   # If (4320, 6) appears, it worked
+df.head()
+</code></pre></div>
+<p><strong>Cell 2-B — Only if internet is blocked: upload a file</strong></p>
+<p>If the cell above raises an error, download the CSV from the "Download data" section of the lecture site, then run this cell to upload it.
+It will find the file automatically <strong>whatever file name you upload</strong>.</p>
+<div class="code"><button class="cp" data-c="c3" aria-label="Copy code">コピー</button><pre id="c3"><code>from google.colab import files
+
+uploaded = files.upload()
+# find the .csv name in the uploaded file list
+csv_name = [f for f in uploaded if f.lower().endswith(&quot;.csv&quot;)][0]
+print(&quot;File to load:&quot;, csv_name)
+
+df = pd.read_csv(csv_name)
+print(df.shape)
+df.head()
+</code></pre></div>
+<blockquote>
+<p>💡 If you run jupyter locally on your computer, change it to <code>df = pd.read_csv("your_file_name.csv")</code>.</p>
+</blockquote>
+<hr />
+<h2 id="s3">3. Tidy the time column (linked to slide 22)</h2>
+<p><strong>Cell 3 — Convert strings to real timestamps</strong></p>
+<div class="code"><button class="cp" data-c="c4" aria-label="Copy code">コピー</button><pre id="c4"><code>df[&quot;time&quot;] = pd.to_datetime(df[&quot;time&quot;])
+df = df.sort_values(&quot;time&quot;).reset_index(drop=True)
+print(df[[&quot;time&quot;, &quot;kiln_temp&quot;, &quot;operation_state&quot;]].head())
+print(&quot;Start:&quot;, df[&quot;time&quot;].min(), &quot; End:&quot;, df[&quot;time&quot;].max())
+</code></pre></div>
+<p><strong>Cell 4 — Check recording intervals</strong></p>
+<div class="code"><button class="cp" data-c="c5" aria-label="Copy code">コピー</button><pre id="c5"><code>gaps = df[&quot;time&quot;].diff().dropna()
+print(gaps.value_counts().head())   # most should be 1 minute
+</code></pre></div>
+<blockquote>
+<p>⚠️ If the interval here is not 1 minute, the <code>shift(37)</code> used later will not be 37 minutes.
+Checking this cell first is important.</p>
+</blockquote>
+<p><strong>Cell 5 — Look at the temperature trend</strong></p>
+<div class="code"><button class="cp" data-c="c6" aria-label="Copy code">コピー</button><pre id="c6"><code>part = df.iloc[500:900]
+plt.figure(figsize=(12, 3.5))
+plt.plot(part[&quot;time&quot;], part[&quot;kiln_temp&quot;], color=&quot;#028090&quot;)
+plt.title(&quot;Kiln temperature (first hours)&quot;)
+plt.xlabel(&quot;Time&quot;)
+plt.ylabel(&quot;Temperature (C)&quot;)
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+</code></pre></div>
+<hr />
+<h2 id="s4">4. Lag search: let's find the 37 minutes (linked to slides 13–16)</h2>
+<p>Quality observations come every 15 minutes, so we compare candidate lags directly.
+Without loops, we compute <strong>one line per candidate</strong>.</p>
+<p><strong>Cell 6 — Correlation per candidate lag</strong></p>
+<div class="code"><button class="cp" data-c="c7" aria-label="Copy code">コピー</button><pre id="c7"><code>q = df[df[&quot;quality_index&quot;].notna()]          # remember only the &quot;positions&quot; of quality rows (table stays at 1-min spacing)
+
+# shift first on the 1-min table (df), then compute correlation only at quality-row positions (no loops)
+# (v1.0 shifted q, making 1 row = 15 min, so shift(37) = 555 min)
+r0   = df[&quot;kiln_temp&quot;].shift(0)[q.index].corr(q[&quot;quality_index&quot;])
+r15  = df[&quot;kiln_temp&quot;].shift(15)[q.index].corr(q[&quot;quality_index&quot;])
+r20  = df[&quot;kiln_temp&quot;].shift(20)[q.index].corr(q[&quot;quality_index&quot;])
+r30  = df[&quot;kiln_temp&quot;].shift(30)[q.index].corr(q[&quot;quality_index&quot;])
+r37  = df[&quot;kiln_temp&quot;].shift(37)[q.index].corr(q[&quot;quality_index&quot;])
+r45  = df[&quot;kiln_temp&quot;].shift(45)[q.index].corr(q[&quot;quality_index&quot;])
+r50  = df[&quot;kiln_temp&quot;].shift(50)[q.index].corr(q[&quot;quality_index&quot;])
+r60  = df[&quot;kiln_temp&quot;].shift(60)[q.index].corr(q[&quot;quality_index&quot;])
+
+lag_table = pd.DataFrame({
+    &quot;lag_min&quot;: [0, 15, 20, 30, 37, 45, 50, 60],
+    &quot;correlation&quot;: [r0, r15, r20, r30, r37, r45, r50, r60],
+}).round(3)
+lag_table
+</code></pre></div>
+<blockquote>
+<p>📌 <strong>What to read:</strong> At which lag is the correlation highest?
+With 15-minute quality observations alone, the exact figure of 37 minutes may not come out cleanly.
+Reading it as "roughly the 30–45 minute range" is the honest interpretation.</p>
+<p>✅ Reference (v1.1 rerun): 0 min 0.133 · 15 min 0.619 · 20 min 0.790 · 30 min 0.972 · <strong>37 min 0.998</strong> · 45 min 0.973 · 50 min 0.941 · 60 min 0.865.
+Using only normal-operation rows without the effect of stop/restart, 37 min is still highest at 0.985 (see cell 10).</p>
+</blockquote>
+<p><strong>Cell 7 — Plot the lag curve</strong></p>
+<div class="code"><button class="cp" data-c="c8" aria-label="Copy code">コピー</button><pre id="c8"><code>plt.figure(figsize=(9, 4))
+plt.plot(lag_table[&quot;lag_min&quot;], lag_table[&quot;correlation&quot;], marker=&quot;o&quot;, color=&quot;#028090&quot;)
+best = lag_table.loc[lag_table[&quot;correlation&quot;].idxmax(), &quot;lag_min&quot;]
+plt.axvline(best, linestyle=&quot;--&quot;, color=&quot;#D98E22&quot;, label=f&quot;Best candidate: {int(best)} min&quot;)
+plt.title(&quot;Lag search (educational simulation)&quot;)
+plt.xlabel(&quot;Lag (minutes)&quot;)
+plt.ylabel(&quot;Correlation with quality_index&quot;)
+plt.legend()
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+</code></pre></div>
+<hr />
+<h2 id="s5">5. Check operating state (linked to slides 17–20)</h2>
+<p><strong>Cell 8 — Distribution by state and temperature changes</strong></p>
+<div class="code"><button class="cp" data-c="c9" aria-label="Copy code">コピー</button><pre id="c9"><code>print(df[&quot;operation_state&quot;].value_counts())
+
+fig, ax = plt.subplots(figsize=(14, 4))
+ax.plot(df[&quot;time&quot;], df[&quot;kiln_temp&quot;], color=&quot;#028090&quot;, linewidth=1)
+stop_mask = df[&quot;operation_state&quot;] == &quot;STOP&quot;
+ax.fill_between(df[&quot;time&quot;], 850, 950, where=stop_mask, color=&quot;#B9C4C4&quot;, alpha=0.7, label=&quot;STOP&quot;)
+startup_mask = df[&quot;operation_state&quot;] == &quot;STARTUP&quot;
+ax.fill_between(df[&quot;time&quot;], 850, 1500, where=startup_mask, color=&quot;#FBF1DF&quot;, alpha=0.9, label=&quot;STARTUP&quot;)
+ax.set(title=&quot;Kiln temperature with operation states&quot;, xlabel=&quot;Time&quot;, ylabel=&quot;Temperature (C)&quot;)
+ax.legend()
+plt.tight_layout()
+plt.show()
+</code></pre></div>
+<blockquote>
+<p>🔍 During stop (STOP) periods, temperature drops to around 900°C.
+These should not be treated as "quality score of 0" — it is <strong>time when nothing was produced</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="s6">6. Make lag variables (linked to slides 29–30)</h2>
+<p><strong>Cell 9 — Create past-value columns</strong></p>
+<div class="code"><button class="cp" data-c="c10" aria-label="Copy code">コピー</button><pre id="c10"><code>s = df.sort_values(&quot;time&quot;).reset_index(drop=True).copy()
+s[&quot;temp_lag37&quot;] = s[&quot;kiln_temp&quot;].shift(37)
+s[&quot;o2_lag37&quot;] = s[&quot;o2_pct&quot;].shift(37)
+s[&quot;state_lag37&quot;] = s[&quot;operation_state&quot;].shift(37)
+s[&quot;temp_mean10_lag37&quot;] = s[&quot;kiln_temp&quot;].shift(37).rolling(10).mean()
+s.tail()
+</code></pre></div>
+<blockquote>
+<p>⚠️ <code>shift(37)</code> assumes <strong>1-minute spacing</strong>. Because you checked the interval in cell 4, it can be used here.</p>
+</blockquote>
+<p><strong>Cell 10 — Build the training table (RUN only, both current and 37-min-earlier RUN)</strong></p>
+<div class="code"><button class="cp" data-c="c11" aria-label="Copy code">コピー</button><pre id="c11"><code>train_rows = s.dropna(subset=[&quot;quality_index&quot;]).copy()
+train_rows = train_rows[(train_rows[&quot;operation_state&quot;] == &quot;RUN&quot;) &amp;
+                        (train_rows[&quot;state_lag37&quot;] == &quot;RUN&quot;)]
+features = [&quot;temp_lag37&quot;, &quot;o2_lag37&quot;, &quot;temp_mean10_lag37&quot;]
+train_rows = train_rows.dropna(subset=features + [&quot;quality_index&quot;])
+X = train_rows[features]
+y = train_rows[&quot;quality_index&quot;]
+print(&quot;Training rows:&quot;, len(X))
+X.head()
+</code></pre></div>
+<blockquote>
+<p>💡 Even if the quality time is RUN, rows where the sensor 37 minutes earlier was STOP are excluded.
+To see how many were excluded, check with <code>len(s.dropna(subset=['quality_index'])) - len(X)</code>.</p>
+</blockquote>
+<hr />
+<h2 id="s7">7. Train soft sensor + compare two splits (linked to slides 33–47)</h2>
+<p><strong>Cell 11 — Shared model settings</strong></p>
+<div class="code"><button class="cp" data-c="c12" aria-label="Copy code">コピー</button><pre id="c12"><code>model_kw = dict(n_estimators=120, min_samples_leaf=4, random_state=42, n_jobs=-1)
+</code></pre></div>
+<p><strong>Cell 12 — Experiment A: random split (for comparison)</strong></p>
+<div class="code"><button class="cp" data-c="c13" aria-label="Copy code">コピー</button><pre id="c13"><code>Xr_tr, Xr_te, yr_tr, yr_te = train_test_split(X, y, test_size=0.2, random_state=42, shuffle=True)
+model_a = RandomForestRegressor(**model_kw)
+model_a.fit(Xr_tr, yr_tr)
+pred_a = model_a.predict(Xr_te)
+mae_a = mean_absolute_error(yr_te, pred_a)
+print(&quot;Random split MAE:&quot;, round(mae_a, 3))
+</code></pre></div>
+<p><strong>Cell 13 — Experiment B: time-ordered split + 60-min gap (field-like)</strong></p>
+<div class="code"><button class="cp" data-c="c14" aria-label="Copy code">コピー</button><pre id="c14"><code>cut = int(len(train_rows) * 0.8)
+start_test_time = train_rows[&quot;time&quot;].iloc[cut]   # find by position (v1.0's .loc[cut] searched by label and picked 3/2 03:30)
+train_end_time = start_test_time - pd.Timedelta(minutes=60)
+
+train_mask = train_rows[&quot;time&quot;] &lt; train_end_time
+test_mask = train_rows[&quot;time&quot;] &gt;= start_test_time
+
+Xt_tr = train_rows.loc[train_mask, features]
+yt_tr = train_rows.loc[train_mask, &quot;quality_index&quot;]
+Xt_te = train_rows.loc[test_mask, features]
+yt_te = train_rows.loc[test_mask, &quot;quality_index&quot;]
+
+model_b = RandomForestRegressor(**model_kw)
+model_b.fit(Xt_tr, yt_tr)
+pred_b = model_b.predict(Xt_te)
+mae_b = mean_absolute_error(yt_te, pred_b)
+print(&quot;Chronological + gap MAE:&quot;, round(mae_b, 3))
+print(&quot;Training ends before:&quot;, train_end_time)
+print(&quot;Test starts at:&quot;, start_test_time)
+</code></pre></div>
+<p><strong>Cell 14 — Result comparison table</strong></p>
+<div class="code"><button class="cp" data-c="c15" aria-label="Copy code">コピー</button><pre id="c15"><code>report = pd.DataFrame({
+    &quot;split_method&quot;: [&quot;Random shuffle&quot;, &quot;Chronological + 60min gap&quot;],
+    &quot;test_mae&quot;: [round(mae_a, 3), round(mae_b, 3)],
+    &quot;test_count&quot;: [len(yr_te), len(yt_te)],
+})
+report
+</code></pre></div>
+<p><strong>Cell 15 — Actual vs predicted plot for the future period</strong></p>
+<div class="code"><button class="cp" data-c="c16" aria-label="Copy code">コピー</button><pre id="c16"><code>plt.figure(figsize=(12, 4))
+plt.plot(train_rows.loc[test_mask, &quot;time&quot;], yt_te, color=&quot;#028090&quot;, linewidth=2, label=&quot;Actual&quot;)
+plt.plot(train_rows.loc[test_mask, &quot;time&quot;], pred_b, color=&quot;#D98E22&quot;, linewidth=1.5, alpha=0.85, label=&quot;Predicted&quot;)
+plt.title(&quot;Future-period soft sensor validation&quot;)
+plt.xlabel(&quot;Time&quot;)
+plt.ylabel(&quot;Quality index (points)&quot;)
+plt.legend()
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+</code></pre></div>
+<hr />
+<h2 id="s8">8. How to state the results</h2>
+<ul>
+<li>Whichever of the two MAEs is larger, the statement <strong>"time-ordered validation is closer to a field-like evaluation"</strong> does not change.</li>
+<li>The random-split score may be worse or similar. The key is not the size of the score but <strong>whether the evaluation design imitates real operation</strong>.</li>
+<li>This quality index is an educational fictional indicator. It must not be used for actual cement strength pass/fail decisions.</li>
+<li>Confirmed lab values and periodic comparison with actual measurements remain the final reference.</li>
+</ul>
+<hr />
+<h2 id="s9">9. Prompt examples for asking AI to make a notebook</h2>
+<p>Rather than writing code yourself, if you want to ask an AI assistant (Colab code generation, a chatbot, etc.), request <strong>one step at a time</strong> as below.</p>
+<h3>Prompt ① — load the data</h3>
+<blockquote>
+<p>Load the CSV file with pandas. Automatically search for the first .csv file I uploaded and use it as the file name. The time column is a string, so convert it to a date-time type and sort ascending by time. Then print the distribution of row intervals with time.diff() to confirm the recording interval is really 1 minute. Write only flat code that runs in order, without function definitions or for loops.</p>
+</blockquote>
+<h3>Prompt ② — lag search</h3>
+<blockquote>
+<p>Take only rows where quality_index is not blank, shift kiln_temp by 0, 15, 20, 30, 37, 45, 50, and 60 minutes respectively, then compute the correlation with quality_index one line at a time. Make a table with lag_min and correlation columns, and draw it as a line graph. Use English axis labels and add a vertical dotted line at the lag with the highest value. Don't use for loops; write each candidate on its own line.</p>
+</blockquote>
+<h3>Prompt ③ — state filtering</h3>
+<blockquote>
+<p>Write code that keeps only rows where operation_state is RUN and the state 37 minutes earlier (state_lag37) is also RUN. Prepare three input variables — temp_lag37, o2_lag37, temp_mean10_lag37 (10-minute moving average based on the value 37 minutes earlier) — and the target variable quality_index, and remove rows with missing values. Print the row counts before and after removal to show how many rows were dropped.</p>
+</blockquote>
+<h3>Prompt ④ — compare two models</h3>
+<blockquote>
+<p>Build two models with the same RandomForestRegressor settings (n_estimators=120, min_samples_leaf=4, random_state=42). The first splits with train_test_split(test_size=0.2, shuffle=True); the second uses the first 80% in time order for training and the last 20% for testing, leaving a 60-minute gap between the end of training and the start of testing. Compute the test MAE for both, print a comparison table containing method, MAE, and test row count. Finally, draw a time-axis graph of actual values and the second model's predictions over the test period. Use English labels Actual / Predicted in the legend.</p>
+</blockquote>
+<h3>Prompt tips</h3>
+<ul>
+<li><strong>One prompt = one cell.</strong> If the result looks wrong, request only that cell again.</li>
+<li>Always add "no for loops" and "no def" — the code is meant for beginners to read, so it is a requirement.</li>
+<li>AIが作ったコードを実行する前に、<strong>出力（print）の部分を先に読んでください。</strong> どの値を確認したいのかが分かると、エラーが出ても自分で直せる確率が高くなります。</li>
+</ul>
+<hr />
+<hr />
+<h2 id="s10">v1.1 修正箇所（2026-11-10、著者確認が必要）</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>セル</th>
+<th>v1.0</th>
+<th>v1.1</th>
+<th>結果の違い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>品質の行だけを選んだ表 <code>q</code> で <code>shift(L)</code> → 1行 = 15分なので <code>shift(37)</code> = 555分</td>
+<td>1分の表 <code>df</code> で <code>shift(L)</code> してから、品質の行の位置（<code>q.index</code>）だけを選んで相関</td>
+<td>37分の相関 0.048 → 0.998</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Colabにファイルをアップロード</td>
+<td>講義サイトのアドレスから直接読む（アップロードは代替のセル2-Bで）</td>
+<td>アップロード工程を省略</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>train_rows.loc[cut, "time"]</code> — 名札210 = 3月2日 03:30</td>
+<td><code>train_rows["time"].iloc[cut]</code> — 210번째 줄 = 3월 4일 08:15</td>
+<td>学習6行 · 試験253行 · MAE 2.348 → 学習206行 · 試験53行 · MAE 0.262</td>
+</tr>
+</tbody>
+</table></div>
+<p>再実行の参考値（scikit-learn、同じ設定）: ランダム分割 MAE 0.314（試験53行）、時間順＋60分gap MAE 0.262（試験53行）、学習用の行263個（除外6個）。</p>
+<p><em>教育用の仮想データ · v1.1 — 講義スライドと一緒に配布</em></p>
+</div></main>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、方法、生物との対応、主張、未解決の問いを一か所にまとめた。検索し、項目を押して隣接の関係を見て、「解説を見る」で本文に戻る。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典とともにファイルとしてダウンロードする。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使う。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch08_timeseries_lag_preprocessing__practice_guide", "nodes": [{"id": "lab:term/index", "type": "Term", "label": {"ko": "인덱스", "en": "index", "ja": "インデックス"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "data", "acct"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "책 뒤의 찾아보기처럼, 특정 열로 빨리 찾도록 미리 정리해 둔 구조.", "ja": "本の後ろの索引のように、特定の列ですぐ探せるよう事前に整理しておいた構造。"}}, {"id": "lab:concept/lag", "type": "Concept", "label": {"ko": "시차(공정 지연)", "en": "lag / process delay", "ja": "時差(工程の遅れ)"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ml", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "원인 변화가 결과에 나타나기까지의 시간. 항상 과거 방향.", "ja": "原因の変化が結果に現れるまでの時間。必ず過去の方向。"}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt", "ja": "プロンプト"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글.", "ja": "AIに何を作ってほしいかを伝える文章。"}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "ja": "状態"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "dl", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.", "ja": "ここまで読んだ内容を要約した64マスの数値のまとまり h。一歩ごとに新しく計算されて上書きされる。"}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "ja": "教育"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/lag-search", "type": "Method", "label": {"ko": "시차 탐색(상관 비교)", "en": "lag search by correlation", "ja": "時差の探索(相関の比較)"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "원인 신호를 0~60분 옮기며 결과와의 상관을 재 꼭대기를 찾는 일.", "ja": "原因の信号を0〜60分ずらしながら結果との相関を測り、頂上を見つける作業。"}}, {"id": "lab:concept/correlation", "type": "Concept", "label": {"ko": "상관", "en": "Correlation", "ja": "相関"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s4", "level": 1, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/random-split", "type": "Method", "label": {"ko": "무작위 분할", "en": "random train-test split", "ja": "ランダム分割"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "ml", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "줄을 섞어 80/20으로 나누기. 연속 공정에선 과대평가 위험.", "ja": "行を混ぜて80/20に分ける。連続工程では過大評価のおそれ。"}}, {"id": "lab:topic/keys-constraints", "type": "Topic", "label": {"ko": "키와 제약조건", "en": "Keys and constraints", "ja": "キーと制約条件"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting", "ja": "プロンプティング"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ja": "再帰型ニューラルネットワーク"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "ja": "教育"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/correlation", "type": "Topic", "label": {"ko": "상관", "en": "Correlation", "ja": "相関"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/data-leakage", "type": "Topic", "label": {"ko": "데이터 누수", "en": "Data leakage", "ja": "データリーク"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:term/index", "p": "lab:broader", "o": "lab:topic/keys-constraints", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#s5", "confidence": "medium"}, {"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/correlation", "p": "lab:broader", "o": "lab:topic/correlation", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:method/random-split", "p": "lab:broader", "o": "lab:topic/data-leakage", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/lag", "p": "lab:relatedTo", "o": "lab:method/lag-search", "anchor": "#s4", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"실습 가이드 — 시차 찾기 · 소프트센서","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"AI를 활용한 시멘트 공정 최적화","schema:about":[{"@id":"lab:term/index"},{"@id":"lab:concept/lag"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/hidden-state"},{"@id":"lab:concept/training-development"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/index","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"인덱스","@language":"ko"},{"@value":"index","@language":"en"}],"skos:definition":[{"@value":"책 뒤의 찾아보기처럼, 특정 열로 빨리 찾도록 미리 정리해 둔 구조.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/keys-constraints"}],"skos:broader":[{"@id":"lab:topic/keys-constraints"}]},{"@id":"lab:concept/lag","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"시차(공정 지연)","@language":"ko"},{"@value":"lag / process delay","@language":"en"}],"skos:definition":[{"@value":"원인 변화가 결과에 나타나기까지의 시간. 항상 과거 방향.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s4","lab:relatedTo":[{"@id":"lab:method/lag-search"}],"skos:related":[{"@id":"lab:method/lag-search"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s5","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:method/lag-search","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"시차 탐색(상관 비교)","@language":"ko"},{"@value":"lag search by correlation","@language":"en"}],"skos:definition":[{"@value":"원인 신호를 0~60분 옮기며 결과와의 상관을 재 꼭대기를 찾는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s4"},{"@id":"lab:concept/correlation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/correlation"}],"skos:broader":[{"@id":"lab:topic/correlation"}]},{"@id":"lab:method/random-split","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"무작위 분할","@language":"ko"},{"@value":"random train-test split","@language":"en"}],"skos:definition":[{"@value":"줄을 섞어 80/20으로 나누기. 연속 공정에선 과대평가 위험.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/data-leakage"}],"skos:broader":[{"@id":"lab:topic/data-leakage"}]},{"@id":"lab:topic/keys-constraints","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"키와 제약조건","@language":"ko"},{"@value":"Keys and constraints","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"},{"@id":"lab:topic/correlation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"},{"@id":"lab:topic/data-leakage","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 누수","@language":"ko"},{"@value":"Data leakage","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Practice guide — finding the lag · soft sensor", "number": "04", "series": "AIを活用したセメント工程の最適化", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/index", "lab:concept/lag", "lab:concept/prompt", "lab:concept/hidden-state", "lab:concept/training-development"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/AI_for_cement_produce/ch08_timeseries_lag_preprocessing/practice_guide.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "アン・サンソン (2026). 実習ガイド — 時差探し・ソフトセンサー. AIを活用したセメント工程の最適化, v1.1.", "title_ko": "실습 가이드 — 시차 찾기 · 소프트센서", "series_ko": "AI를 활용한 시멘트 공정 최적화", "suggestedCitation_ko": "안상선 (2026). 실습 가이드 — 시차 찾기 · 소프트센서. AI를 활용한 시멘트 공정 최적화, v1.1.", "language": ["ja"], "translationOf": "practice_guide.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>執筆 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>） · (株)M-Robo 代表 · Ahn Sangsun</p>
+  <p>すべてのデータと結果は教育用の仮想値です。実際のセメント強度の合否判定には使いません。</p>
+</div></footer>
+<script>
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){
+  var t=document.getElementById(b.dataset.c).innerText;
+  function ok(){b.textContent='コピーしました';b.classList.add('ok');setTimeout(function(){b.textContent='コピー';b.classList.remove('ok');},1400);}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok).catch(fb);}else fb();
+  function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(a);}
+});});
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body></html>

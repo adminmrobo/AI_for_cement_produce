@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "practice_guide.html", "en": "practice_guide.en.html", "zh": "practice_guide.zh.html", "ja": "practice_guide.ja.html", "uz": "practice_guide.uz.html", "ru": "practice_guide.ru.html", "vi": "practice_guide.vi.html"}, "cur": "zh", "auto": true, "key": "ai_for_cement_produce_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>实习指南 — 寻找时滞 · 软测量</title>
+<meta name="description" content="AI 助力水泥工艺优化第 8·9 周实习指南 v1.1 — 在 Colab 中逐格寻找时滞并构建软测量，下载数据与直接打开笔记本。">
+<meta property="og:title" content="实习指南 — 寻找时滞 · 软测量"><meta property="og:image" content="https://adminmrobo.github.io/AI_for_cement_produce/ch08_timeseries_lag_preprocessing/img/COVER_og.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#13141f;--panel:#1c1e2d;--panel2:#25283a;--rule:#363a52;--text:#eceaf3;--muted:#9d9bb8;--gfp:#5ee39c;--amber:#f1b646;--info:#82b8ff;--eye:#f0604d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.8}
+h1,h2,h3,p,li,td{word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--info)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+header{padding:44px 0 28px;border-bottom:1px solid var(--rule);background:linear-gradient(160deg,#1b1533,#13141f)}
+.eyebrow{color:var(--gfp);font-weight:700;font-size:14px}
+h1{font-size:clamp(26px,4.4vw,42px);line-height:1.2;margin:.2em 0 .3em}
+.lead{color:#d7d5e6;max-width:760px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0 6px}
+.dl a{display:block;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--text)}
+.dl a:hover{border-color:var(--gfp)}
+.dl b{display:block;color:var(--gfp)}.dl a.pri{border-color:rgba(94,227,156,.7);background:rgba(94,227,156,.08)}
+.dl small{color:var(--muted);font-size:13.5px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+nav.toc a{font-size:13.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--panel2);color:#d7d5e6;text-decoration:none}
+main{padding:20px 0 60px}
+main h2{font-size:clamp(20px,2.8vw,26px);margin:48px 0 10px;padding-top:10px;border-top:1px solid var(--rule)}
+main h3{font-size:18px;margin:28px 0 8px}
+main p strong{color:var(--amber)}
+blockquote{margin:12px 0;padding:8px 14px;background:rgba(130,184,255,.07);border-left:3px solid var(--info);border-radius:8px}
+blockquote p{margin:.3em 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--panel2);border-radius:5px;padding:1px 5px}
+.code{position:relative;margin:10px 0 16px}
+.code pre{margin:0;background:#0f1019;border:1px solid var(--rule);border-radius:12px;padding:14px 16px;overflow-x:auto;line-height:1.55}
+.code pre code{background:none;padding:0;color:#cfe8ff;font-size:13.5px}
+.cp{position:absolute;top:8px;right:8px;background:var(--panel2);color:var(--text);border:1px solid var(--rule);border-radius:999px;padding:3px 12px;font:inherit;font-size:13px;cursor:pointer}
+.cp.ok{border-color:var(--gfp);color:var(--gfp)}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+th,td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:500;background:var(--panel2)}
+hr{border:0;border-top:1px dashed var(--rule);margin:28px 0}
+.fix{background:rgba(240,96,77,.08);border:1px solid rgba(240,96,77,.5);border-radius:14px;padding:12px 16px;margin:16px 0}
+.fix b{color:#ff9d90}
+footer{padding:24px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--rule)}
+</style><!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --><!-- lab-kg:head -->
+<meta name="citation_title" content="实习指南 — 寻找时滞 · 软测量">
+<meta name="dc.title" content="实习指南 — 寻找时滞 · 软测量">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="利用AI的水泥工艺优化">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="practice_guide.html"><link rel="alternate" hreflang="en" href="practice_guide.en.html"><link rel="alternate" hreflang="zh-CN" href="practice_guide.zh.html"><link rel="alternate" hreflang="ja" href="practice_guide.ja.html"><link rel="alternate" hreflang="uz" href="practice_guide.uz.html"><link rel="alternate" hreflang="ru" href="practice_guide.ru.html"><link rel="alternate" hreflang="vi" href="practice_guide.vi.html"><link rel="alternate" hreflang="x-default" href="practice_guide.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<header><div class="wrap">
+  <p style="margin:0 0 6px;font-size:14px"><a href="../" style="color:var(--gfp);text-decoration:none">← 课程目录</a> · <a href="index.html" style="color:var(--gfp);text-decoration:none">第 8 周目录</a> · <a href="../ch09_soft_sensor_validation/" style="color:var(--gfp);text-decoration:none">第 9 周目录</a></p>
+  <div class="eyebrow">AI 助力水泥工艺优化 · 第 8 周 · 第 9 周实习</div>
+  <h1>实习指南 — 寻找时滞 · 软测量</h1>
+  <p class="lead">在 Google Colab 中逐格复制、运行并跟随操作。最简单的方法是下面的「在 Colab 中直接打开」。数据由笔记本直接从课程网站读取，无需另行上传。</p>
+  <div class="dl">
+    <a class="pri" href="https://colab.research.google.com/github/adminmrobo/AI_for_cement_produce/blob/main/ch08_timeseries_lag_preprocessing/practice_guide.ipynb" target="_blank" rel="noopener"><b>▶ 直接在Colab中打开</b><small>笔记本打开后从上到下依次按Shift+Enter</small></a>
+    <a href="practice_guide.ipynb" download><b>⬇ 下载笔记本</b><small>practice_guide.ipynb · 可在Colab·Jupyter中打开</small></a>
+    <a href="data/cement-practice-data.csv" download><b>⬇ 下载数据</b><small>cement-practice-data.csv · 4,320行 · 网络不通时使用</small></a>
+    <a href="docs/practice-guide_v1.1_fixed.md" download><b>⬇ 指南原文（md）</b><small>v1.1修订版 · 单元格顺序不变</small></a>
+  </div>
+  <div class="fix"><b>v1.1 修改之处</b> — 格 2：无需上传，按地址读取 · 格 6：先在 1 分钟表中移位，再选质量行（37 分钟相关 0.048 → 0.998）· 格 13：按位置找测试起点（学习 6 行 → 206 行）。详细对照见页面底部。</div>
+  <p class="lead" style="font-size:15px">修改前的原版：<a href="docs/practice-guide_v1.0_original.md" download>v1.0 原版 md</a><br>解说页面：<a href="process_lag.html">第 8 周「改变了温度，为什么质量要过一段时间才变？」</a> · <a href="../ch09_soft_sensor_validation/soft_sensor.html">第 9 周「不等化验结果，能否提前知道质量？」</a></p>
+  <nav class="toc" aria-label="指南目录"><a href="#s1">1. 准备工作</a><a href="#s2">2. 开始：导入库并读取数据</a><a href="#s3">3. 整理时间列（与幻灯片 22 页相连）</a><a href="#s4">4. 时滞搜索：找出 37 分钟（与幻灯片 13~16 页相连）</a><a href="#s5">5. 检查运行状态（与幻灯片 17~20 页相连）</a><a href="#s6">6. 制作时滞变量（与幻灯片 29~30 页相连）</a><a href="#s7">7. 训练软测量 + 两种划分对比（与幻灯片 33~47 页相连）</a><a href="#s8">8. 如何表述结果</a><a href="#s9">9. 请 AI 生成笔记本时使用的提示示例</a><a href="#s10">v1.1 修改之处（2026-11-10，需作者确认）</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<blockquote>
+<p>本指南用于跟随课程幻灯片的实习页面（21~23 页、45~47 页）。
+在 Google Colab 中按格复制运行即可。代码<strong>没有函数（def），也没有循环（for）</strong>，逐行依次执行。
+所有数据均为<strong>教学用虚拟数据</strong>，并非真实工厂数值，运行结果在不同环境下可能略有差异。</p>
+</blockquote>
+<hr />
+<h2 id="s1">1. 准备工作</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cement-practice-data.csv</code></td>
+<td>实习数据文件。格 2 会直接从课程网站读取，无需另行下载（若网络受阻，可下载后用格 2-B 上传）</td>
+</tr>
+<tr>
+<td>Google Colab</td>
+<td>访问 colab.research.google.com 并新建笔记本</td>
+</tr>
+</tbody>
+</table></div>
+<h3>数据里有什么（变量字典）</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>变量</th>
+<th>含义</th>
+<th>单位</th>
+<th>记录周期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>time</code></td>
+<td>测量时刻</td>
+<td>—</td>
+<td>1 分钟</td>
+</tr>
+<tr>
+<td><code>kiln_temp</code></td>
+<td>窑（回转窑）温度</td>
+<td>°C</td>
+<td>1 分钟</td>
+</tr>
+<tr>
+<td><code>o2_pct</code></td>
+<td>烟气中的氧含量</td>
+<td>%</td>
+<td>1 分钟</td>
+</tr>
+<tr>
+<td><code>mill_kwh</code></td>
+<td>磨机功率</td>
+<td>kWh/t</td>
+<td>5 分钟（其余为空）</td>
+</tr>
+<tr>
+<td><code>operation_state</code></td>
+<td>运行状态</td>
+<td>RUN / STOP / STARTUP</td>
+<td>1 分钟</td>
+</tr>
+<tr>
+<td><code>quality_index</code></td>
+<td>教学用早期质量指标</td>
+<td>分</td>
+<td>15 分钟（其余为空）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>两点重要区别</strong></p>
+<ul>
+<li><code>quality_index</code> 为空的行表示<strong>未测量</strong>，而不是质量差。</li>
+<li>本数据的隐藏设定：在稳定运行（RUN）时，温度变化反映到质量信号上大约有 <strong>37 分钟</strong>的延迟。这是模拟假设，并非真实工厂——实习的目标就是<em>从数据中找出</em>这个值。</li>
+</ul>
+<hr />
+<h2 id="s2">2. 开始：导入库并读取数据</h2>
+<p><strong>格 1 — 库</strong></p>
+<div class="code"><button class="cp" data-c="c1" aria-label="复制代码">复制</button><pre id="c1"><code>import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error
+</code></pre></div>
+<p><strong>格 2 — 读取数据（直接用地址）</strong></p>
+<p>无需上传，直接从课程网站读取。</p>
+<div class="code"><button class="cp" data-c="c2" aria-label="复制代码">复制</button><pre id="c2"><code>DATA_URL = &quot;https://adminmrobo.github.io/AI_for_cement_produce/ch08_timeseries_lag_preprocessing/data/cement-practice-data.csv&quot;
+df = pd.read_csv(DATA_URL)
+print(df.shape)   # 出现 (4320, 6) 即成功
+df.head()
+</code></pre></div>
+<p><strong>格 2-B — 仅在网络受阻时：上传文件</strong></p>
+<p>若上面的格报错，请在课程网站的「下载数据」中获取 CSV，然后运行本格上传。
+<strong>无论用什么文件名上传</strong>，都会自动查找。</p>
+<div class="code"><button class="cp" data-c="c3" aria-label="复制代码">复制</button><pre id="c3"><code>from google.colab import files
+
+uploaded = files.upload()
+# 在上传的文件列表中查找 .csv 文件名
+csv_name = [f for f in uploaded if f.lower().endswith(&quot;.csv&quot;)][0]
+print(&quot;读取的文件:&quot;, csv_name)
+
+df = pd.read_csv(csv_name)
+print(df.shape)
+df.head()
+</code></pre></div>
+<blockquote>
+<p>💡 若在本地（电脑）用 jupyter 运行，请改为 <code>df = pd.read_csv("你的文件名.csv")</code>。</p>
+</blockquote>
+<hr />
+<h2 id="s3">3. 整理时间列（与幻灯片 22 页相连）</h2>
+<p><strong>格 3 — 把字符串变成真正的时刻</strong></p>
+<div class="code"><button class="cp" data-c="c4" aria-label="复制代码">复制</button><pre id="c4"><code>df[&quot;time&quot;] = pd.to_datetime(df[&quot;time&quot;])
+df = df.sort_values(&quot;time&quot;).reset_index(drop=True)
+print(df[[&quot;time&quot;, &quot;kiln_temp&quot;, &quot;operation_state&quot;]].head())
+print(&quot;开始:&quot;, df[&quot;time&quot;].min(), &quot; 结束:&quot;, df[&quot;time&quot;].max())
+</code></pre></div>
+<p><strong>格 4 — 确认记录间隔</strong></p>
+<div class="code"><button class="cp" data-c="c5" aria-label="复制代码">复制</button><pre id="c5"><code>gaps = df[&quot;time&quot;].diff().dropna()
+print(gaps.value_counts().head())   # 大多数应为 1 分钟
+</code></pre></div>
+<blockquote>
+<p>⚠️ 若这里的间隔不是 1 分钟，后面的 <code>shift(37)</code> 就不是 37 分钟。
+先检查这一格，是个好习惯。</p>
+</blockquote>
+<p><strong>格 5 — 查看温度走势</strong></p>
+<div class="code"><button class="cp" data-c="c6" aria-label="复制代码">复制</button><pre id="c6"><code>part = df.iloc[500:900]
+plt.figure(figsize=(12, 3.5))
+plt.plot(part[&quot;time&quot;], part[&quot;kiln_temp&quot;], color=&quot;#028090&quot;)
+plt.title(&quot;Kiln temperature (first hours)&quot;)
+plt.xlabel(&quot;Time&quot;)
+plt.ylabel(&quot;Temperature (C)&quot;)
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+</code></pre></div>
+<hr />
+<h2 id="s4">4. 时滞搜索：找出 37 分钟（与幻灯片 13~16 页相连）</h2>
+<p>质量观测每 15 分钟一次，因此要直接比较多个候选时滞。
+不用循环，而是<strong>逐个候选各写一行</strong>来计算。</p>
+<p><strong>格 6 — 各候选时滞的相关系数</strong></p>
+<div class="code"><button class="cp" data-c="c7" aria-label="复制代码">复制</button><pre id="c7"><code>q = df[df[&quot;quality_index&quot;].notna()]          # 只记住有质量值的行的&quot;位置&quot;（表仍保持 1 分钟间隔）
+
+# 先在 1 分钟表（df）中移位，再只选取质量行位置计算相关（不用循环）
+# （v1.0 是在 q 中 shift，使 1 行 = 15 分钟，因此 shift(37) = 555 分钟）
+r0   = df[&quot;kiln_temp&quot;].shift(0)[q.index].corr(q[&quot;quality_index&quot;])
+r15  = df[&quot;kiln_temp&quot;].shift(15)[q.index].corr(q[&quot;quality_index&quot;])
+r20  = df[&quot;kiln_temp&quot;].shift(20)[q.index].corr(q[&quot;quality_index&quot;])
+r30  = df[&quot;kiln_temp&quot;].shift(30)[q.index].corr(q[&quot;quality_index&quot;])
+r37  = df[&quot;kiln_temp&quot;].shift(37)[q.index].corr(q[&quot;quality_index&quot;])
+r45  = df[&quot;kiln_temp&quot;].shift(45)[q.index].corr(q[&quot;quality_index&quot;])
+r50  = df[&quot;kiln_temp&quot;].shift(50)[q.index].corr(q[&quot;quality_index&quot;])
+r60  = df[&quot;kiln_temp&quot;].shift(60)[q.index].corr(q[&quot;quality_index&quot;])
+
+lag_table = pd.DataFrame({
+    &quot;lag_min&quot;: [0, 15, 20, 30, 37, 45, 50, 60],
+    &quot;correlation&quot;: [r0, r15, r20, r30, r37, r45, r50, r60],
+}).round(3)
+lag_table
+</code></pre></div>
+<blockquote>
+<p>📌 <strong>读图要点：</strong>相关系数在哪个时滞最高？
+仅凭 15 分钟间隔的质量观测，可能无法精确得到 37 分钟这个数字。
+理解为“约 30~45 分钟区间”才是稳妥的解读。</p>
+<p>✅ 参考（v1.1 重新运行）：0 分钟 0.133 · 15 分钟 0.619 · 20 分钟 0.790 · 30 分钟 0.972 · <strong>37 分钟 0.998</strong> · 45 分钟 0.973 · 50 分钟 0.941 · 60 分钟 0.865。
+若只用排除启停影响的正常运行行，37 分钟为 0.985，仍是最高（参见格 10）。</p>
+</blockquote>
+<p><strong>格 7 — 绘制时滞曲线</strong></p>
+<div class="code"><button class="cp" data-c="c8" aria-label="复制代码">复制</button><pre id="c8"><code>plt.figure(figsize=(9, 4))
+plt.plot(lag_table[&quot;lag_min&quot;], lag_table[&quot;correlation&quot;], marker=&quot;o&quot;, color=&quot;#028090&quot;)
+best = lag_table.loc[lag_table[&quot;correlation&quot;].idxmax(), &quot;lag_min&quot;]
+plt.axvline(best, linestyle=&quot;--&quot;, color=&quot;#D98E22&quot;, label=f&quot;Best candidate: {int(best)} min&quot;)
+plt.title(&quot;Lag search (educational simulation)&quot;)
+plt.xlabel(&quot;Lag (minutes)&quot;)
+plt.ylabel(&quot;Correlation with quality_index&quot;)
+plt.legend()
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+</code></pre></div>
+<hr />
+<h2 id="s5">5. 检查运行状态（与幻灯片 17~20 页相连）</h2>
+<p><strong>格 8 — 各状态的分布与温度变化</strong></p>
+<div class="code"><button class="cp" data-c="c9" aria-label="复制代码">复制</button><pre id="c9"><code>print(df[&quot;operation_state&quot;].value_counts())
+
+fig, ax = plt.subplots(figsize=(14, 4))
+ax.plot(df[&quot;time&quot;], df[&quot;kiln_temp&quot;], color=&quot;#028090&quot;, linewidth=1)
+stop_mask = df[&quot;operation_state&quot;] == &quot;STOP&quot;
+ax.fill_between(df[&quot;time&quot;], 850, 950, where=stop_mask, color=&quot;#B9C4C4&quot;, alpha=0.7, label=&quot;STOP&quot;)
+startup_mask = df[&quot;operation_state&quot;] == &quot;STARTUP&quot;
+ax.fill_between(df[&quot;time&quot;], 850, 1500, where=startup_mask, color=&quot;#FBF1DF&quot;, alpha=0.9, label=&quot;STARTUP&quot;)
+ax.set(title=&quot;Kiln temperature with operation states&quot;, xlabel=&quot;Time&quot;, ylabel=&quot;Temperature (C)&quot;)
+ax.legend()
+plt.tight_layout()
+plt.show()
+</code></pre></div>
+<blockquote>
+<p>🔍 停机（STOP）期间，温度会降至 900°C 左右。
+不能把它当作“质量 0 分”来处理——那是<strong>没有生产的时间</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="s6">6. 制作时滞变量（与幻灯片 29~30 页相连）</h2>
+<p><strong>格 9 — 生成过去值的列</strong></p>
+<div class="code"><button class="cp" data-c="c10" aria-label="复制代码">复制</button><pre id="c10"><code>s = df.sort_values(&quot;time&quot;).reset_index(drop=True).copy()
+s[&quot;temp_lag37&quot;] = s[&quot;kiln_temp&quot;].shift(37)
+s[&quot;o2_lag37&quot;] = s[&quot;o2_pct&quot;].shift(37)
+s[&quot;state_lag37&quot;] = s[&quot;operation_state&quot;].shift(37)
+s[&quot;temp_mean10_lag37&quot;] = s[&quot;kiln_temp&quot;].shift(37).rolling(10).mean()
+s.tail()
+</code></pre></div>
+<blockquote>
+<p>⚠️ <code>shift(37)</code> 以<strong>1 分钟间隔</strong>为前提。因为格 4 已确认间隔，所以这里可以使用。</p>
+</blockquote>
+<p><strong>格 10 — 生成训练表（仅 RUN，当前与 37 分钟前均为 RUN）</strong></p>
+<div class="code"><button class="cp" data-c="c11" aria-label="复制代码">复制</button><pre id="c11"><code>train_rows = s.dropna(subset=[&quot;quality_index&quot;]).copy()
+train_rows = train_rows[(train_rows[&quot;operation_state&quot;] == &quot;RUN&quot;) &amp;
+                        (train_rows[&quot;state_lag37&quot;] == &quot;RUN&quot;)]
+features = [&quot;temp_lag37&quot;, &quot;o2_lag37&quot;, &quot;temp_mean10_lag37&quot;]
+train_rows = train_rows.dropna(subset=features + [&quot;quality_index&quot;])
+X = train_rows[features]
+y = train_rows[&quot;quality_index&quot;]
+print(&quot;训练行数:&quot;, len(X))
+X.head()
+</code></pre></div>
+<blockquote>
+<p>💡 即使质量时刻为 RUN，若 37 分钟前的传感器为 STOP，该行也会被排除。
+想知道排除了多少，可用 <code>len(s.dropna(subset=['quality_index'])) - len(X)</code> 查看。</p>
+</blockquote>
+<hr />
+<h2 id="s7">7. 训练软测量 + 两种划分对比（与幻灯片 33~47 页相连）</h2>
+<p><strong>格 11 — 共同的模型设置</strong></p>
+<div class="code"><button class="cp" data-c="c12" aria-label="复制代码">复制</button><pre id="c12"><code>model_kw = dict(n_estimators=120, min_samples_leaf=4, random_state=42, n_jobs=-1)
+</code></pre></div>
+<p><strong>格 12 — 实验 A：随机划分（对比用）</strong></p>
+<div class="code"><button class="cp" data-c="c13" aria-label="复制代码">复制</button><pre id="c13"><code>Xr_tr, Xr_te, yr_tr, yr_te = train_test_split(X, y, test_size=0.2, random_state=42, shuffle=True)
+model_a = RandomForestRegressor(**model_kw)
+model_a.fit(Xr_tr, yr_tr)
+pred_a = model_a.predict(Xr_te)
+mae_a = mean_absolute_error(yr_te, pred_a)
+print(&quot;Random split MAE:&quot;, round(mae_a, 3))
+</code></pre></div>
+<p><strong>格 13 — 实验 B：按时间顺序划分 + 60 分钟 gap（现场型）</strong></p>
+<div class="code"><button class="cp" data-c="c14" aria-label="复制代码">复制</button><pre id="c14"><code>cut = int(len(train_rows) * 0.8)
+start_test_time = train_rows[&quot;time&quot;].iloc[cut]   # 按位置查找（v1.0 的 .loc[cut] 按标签查找，选中了 3/2 03:30）
+train_end_time = start_test_time - pd.Timedelta(minutes=60)
+
+train_mask = train_rows[&quot;time&quot;] &lt; train_end_time
+test_mask = train_rows[&quot;time&quot;] &gt;= start_test_time
+
+Xt_tr = train_rows.loc[train_mask, features]
+yt_tr = train_rows.loc[train_mask, &quot;quality_index&quot;]
+Xt_te = train_rows.loc[test_mask, features]
+yt_te = train_rows.loc[test_mask, &quot;quality_index&quot;]
+
+model_b = RandomForestRegressor(**model_kw)
+model_b.fit(Xt_tr, yt_tr)
+pred_b = model_b.predict(Xt_te)
+mae_b = mean_absolute_error(yt_te, pred_b)
+print(&quot;Chronological + gap MAE:&quot;, round(mae_b, 3))
+print(&quot;Training ends before:&quot;, train_end_time)
+print(&quot;Test starts at:&quot;, start_test_time)
+</code></pre></div>
+<p><strong>格 14 — 结果对比表</strong></p>
+<div class="code"><button class="cp" data-c="c15" aria-label="复制代码">复制</button><pre id="c15"><code>report = pd.DataFrame({
+    &quot;split_method&quot;: [&quot;Random shuffle&quot;, &quot;Chronological + 60min gap&quot;],
+    &quot;test_mae&quot;: [round(mae_a, 3), round(mae_b, 3)],
+    &quot;test_count&quot;: [len(yr_te), len(yt_te)],
+})
+report
+</code></pre></div>
+<p><strong>格 15 — 未来时段的实际值 vs 预测值图</strong></p>
+<div class="code"><button class="cp" data-c="c16" aria-label="复制代码">复制</button><pre id="c16"><code>plt.figure(figsize=(12, 4))
+plt.plot(train_rows.loc[test_mask, &quot;time&quot;], yt_te, color=&quot;#028090&quot;, linewidth=2, label=&quot;Actual&quot;)
+plt.plot(train_rows.loc[test_mask, &quot;time&quot;], pred_b, color=&quot;#D98E22&quot;, linewidth=1.5, alpha=0.85, label=&quot;Predicted&quot;)
+plt.title(&quot;Future-period soft sensor validation&quot;)
+plt.xlabel(&quot;Time&quot;)
+plt.ylabel(&quot;Quality index (points)&quot;)
+plt.legend()
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+</code></pre></div>
+<hr />
+<h2 id="s8">8. 如何表述结果</h2>
+<ul>
+<li>无论两个 MAE 哪个更大，<strong>“按时间顺序的验证更接近现场评估”</strong>这一结论都不会改变。</li>
+<li>随机划分的得分可能更差，也可能相近。关键不在于得分的高低，而在于<strong>评估设计是否模拟了实际运行</strong>。</li>
+<li>本质量指标为教学用虚拟指标，不得用于实际水泥强度的合格判定。</li>
+<li>化验室的确定值与定期实测比对，仍是最终依据。</li>
+</ul>
+<hr />
+<h2 id="s9">9. 请 AI 生成笔记本时使用的提示示例</h2>
+<p>若想请 AI 辅助工具（Colab 的代码生成、聊天机器人等）代写，而不是自己写代码，请<strong>一次只提一个步骤</strong>的要求，如下所示。</p>
+<h3>提示 ① — 读取数据</h3>
+<blockquote>
+<p>请用 pandas 读取 CSV 文件。文件名请自动在我上传的 .csv 文件中查找第一个。time 列是字符串，请转换为日期时间类型，并按 time 升序排序。然后用 time.diff() 输出相邻行间隔的分布，以确认记录周期确实是 1 分钟。请只写不含函数定义和 for 循环、按顺序执行的平铺代码。</p>
+</blockquote>
+<h3>提示 ② — 时滞搜索</h3>
+<blockquote>
+<p>只选取 quality_index 非空的行，将 kiln_temp 分别移位 0、15、20、30、37、45、50、60 分钟，再逐行计算其与 quality_index 的相关系数。把结果做成包含 lag_min 与 correlation 两列的表，并绘制折线图。坐标轴名称用英文，在相关最高的时滞位置加一条竖向虚线。不要使用 for 语句，请把每个候选各写成一行。</p>
+</blockquote>
+<h3>提示 ③ — 状态过滤</h3>
+<blockquote>
+<p>请编写代码，只保留 operation_state 为 RUN 且 37 分钟前的状态（state_lag37）也为 RUN 的行。准备 temp_lag37、o2_lag37、temp_mean10_lag37（以 37 分钟前的值为基准的最近 10 分钟滑动平均）三个输入变量，以及 quality_index 目标变量，并删除含缺失值的行。输出删除前后的行数，显示删掉了多少行。</p>
+</blockquote>
+<h3>提示 ④ — 比较两个模型</h3>
+<blockquote>
+<p>请用相同的 RandomForestRegressor 设置（n_estimators=120, min_samples_leaf=4, random_state=42）建立两个模型。第一个用 train_test_split(test_size=0.2, shuffle=True) 划分，第二个按时间顺序取前 80% 训练、后 20% 测试，并在训练结束与测试开始之间留出 60 分钟的 gap。两者都计算 test MAE，输出包含方法、MAE、测试行数的对比表。最后在时间轴图上同时绘制测试期间的实际值与第二个模型的预测值。图例用英文标注为 Actual / Predicted。</p>
+</blockquote>
+<h3>提示使用技巧</h3>
+<ul>
+<li><strong>一个提示 = 一格。</strong>若结果异常，只需重新请求那一格。</li>
+<li>每次都要加上“不用 for 语句”“不用 def”——因为这是初学者需要读懂的代码，这是前提条件。</li>
+<li>在运行AI生成的代码之前，请先阅读<strong>print（输出）部分</strong>。知道它想确认什么值，即使出错，也更容易自己修正。</li>
+</ul>
+<hr />
+<hr />
+<h2 id="s10">v1.1 修改处（2026-11-10，待作者确认）</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>单元格</th>
+<th>v1.0</th>
+<th>v1.1</th>
+<th>结果差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>在只挑选品质行的表 <code>q</code> 中，<code>shift(L)</code> → 1行 = 15分钟，因此 <code>shift(37)</code> = 555分钟</td>
+<td>在1分钟表 <code>df</code> 中对 <code>shift(L)</code> 之后，只挑选品质行位置（<code>q.index</code>）计算相关</td>
+<td>37分钟相关 0.048 → 0.998</td>
+</tr>
+<tr>
+<td>2</td>
+<td>在Colab上传文件</td>
+<td>直接从课程网站地址读取（上传请改用备选单元格 2-B）</td>
+<td>跳过上传步骤</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>train_rows.loc[cut, "time"]</code> — 标签210 = 3月2日 03:30</td>
+<td><code>train_rows["time"].iloc[cut]</code> — 210번째 줄 = 3월 4일 08:15</td>
+<td>训练6行 · 测试253行 · MAE 2.348 → 训练206行 · 测试53行 · MAE 0.262</td>
+</tr>
+</tbody>
+</table></div>
+<p>重新运行参考值（scikit-learn，相同设置）：随机划分 MAE 0.314（测试53行），按时间顺序 + 60分钟间隔 MAE 0.262（测试53行），训练用行数263个（排除6个）。</p>
+<p><em>教学用虚拟数据 · v1.1 — 与课件一同发布</em></p>
+</div></main>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">本页面将出现的概念、方法、生物对应、主张、未解问题汇集于一处。可以搜索，点选项目查看邻接关系，并通过“查看说明”返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引附带出处下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）、多页面合并（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch08_timeseries_lag_preprocessing__practice_guide", "nodes": [{"id": "lab:term/index", "type": "Term", "label": {"ko": "인덱스", "en": "index", "zh": "索引"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "data", "acct"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "책 뒤의 찾아보기처럼, 특정 열로 빨리 찾도록 미리 정리해 둔 구조.", "zh": "如同书后的索引，为了快速查找特定列而预先整理好的结构。"}}, {"id": "lab:concept/lag", "type": "Concept", "label": {"ko": "시차(공정 지연)", "en": "lag / process delay", "zh": "时滞（工艺延迟）"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ml", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "원인 변화가 결과에 나타나기까지의 시간. 항상 과거 방향.", "zh": "原因变化到结果显现的时间。始终指向过去方向。"}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt", "zh": "Prompt"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글.", "zh": "Text that tells the AI what to make."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "zh": "状态"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "dl", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.", "zh": "汇总到目前为止所读内容的 64 格数字向量 h。每一步都会重新计算并覆盖。"}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "zh": "Education"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/lag-search", "type": "Method", "label": {"ko": "시차 탐색(상관 비교)", "en": "lag search by correlation", "zh": "时滞搜索（相关比较）"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "원인 신호를 0~60분 옮기며 결과와의 상관을 재 꼭대기를 찾는 일.", "zh": "将原因信号移动0~60分钟，测量与结果的相关，找出峰顶。"}}, {"id": "lab:concept/correlation", "type": "Concept", "label": {"ko": "상관", "en": "Correlation", "zh": "相关"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s4", "level": 1, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/random-split", "type": "Method", "label": {"ko": "무작위 분할", "en": "random train-test split", "zh": "随机划分"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "ml", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "줄을 섞어 80/20으로 나누기. 연속 공정에선 과대평가 위험.", "zh": "打乱行后按80/20分开。连续工艺中有高估风险。"}}, {"id": "lab:topic/keys-constraints", "type": "Topic", "label": {"ko": "키와 제약조건", "en": "Keys and constraints", "zh": "键与约束条件"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting", "zh": "Prompting"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "zh": "循环神经网络"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "zh": "Education"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/correlation", "type": "Topic", "label": {"ko": "상관", "en": "Correlation", "zh": "相关"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/data-leakage", "type": "Topic", "label": {"ko": "데이터 누수", "en": "Data leakage", "zh": "数据泄漏"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:term/index", "p": "lab:broader", "o": "lab:topic/keys-constraints", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#s5", "confidence": "medium"}, {"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/correlation", "p": "lab:broader", "o": "lab:topic/correlation", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:method/random-split", "p": "lab:broader", "o": "lab:topic/data-leakage", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/lag", "p": "lab:relatedTo", "o": "lab:method/lag-search", "anchor": "#s4", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"실습 가이드 — 시차 찾기 · 소프트센서","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"AI를 활용한 시멘트 공정 최적화","schema:about":[{"@id":"lab:term/index"},{"@id":"lab:concept/lag"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/hidden-state"},{"@id":"lab:concept/training-development"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/index","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"인덱스","@language":"ko"},{"@value":"index","@language":"en"}],"skos:definition":[{"@value":"책 뒤의 찾아보기처럼, 특정 열로 빨리 찾도록 미리 정리해 둔 구조.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/keys-constraints"}],"skos:broader":[{"@id":"lab:topic/keys-constraints"}]},{"@id":"lab:concept/lag","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"시차(공정 지연)","@language":"ko"},{"@value":"lag / process delay","@language":"en"}],"skos:definition":[{"@value":"원인 변화가 결과에 나타나기까지의 시간. 항상 과거 방향.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s4","lab:relatedTo":[{"@id":"lab:method/lag-search"}],"skos:related":[{"@id":"lab:method/lag-search"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s5","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:method/lag-search","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"시차 탐색(상관 비교)","@language":"ko"},{"@value":"lag search by correlation","@language":"en"}],"skos:definition":[{"@value":"원인 신호를 0~60분 옮기며 결과와의 상관을 재 꼭대기를 찾는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s4"},{"@id":"lab:concept/correlation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/correlation"}],"skos:broader":[{"@id":"lab:topic/correlation"}]},{"@id":"lab:method/random-split","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"무작위 분할","@language":"ko"},{"@value":"random train-test split","@language":"en"}],"skos:definition":[{"@value":"줄을 섞어 80/20으로 나누기. 연속 공정에선 과대평가 위험.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/data-leakage"}],"skos:broader":[{"@id":"lab:topic/data-leakage"}]},{"@id":"lab:topic/keys-constraints","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"키와 제약조건","@language":"ko"},{"@value":"Keys and constraints","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"},{"@id":"lab:topic/correlation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"},{"@id":"lab:topic/data-leakage","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 누수","@language":"ko"},{"@value":"Data leakage","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "实习指南 — 寻找时滞 · 软测量", "number": "04", "series": "利用AI的水泥工艺优化", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/index", "lab:concept/lag", "lab:concept/prompt", "lab:concept/hidden-state", "lab:concept/training-development"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/AI_for_cement_produce/ch08_timeseries_lag_preprocessing/practice_guide.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安相善 (2026)。实习指南 —— 寻找时滞与软测量。利用 AI 的水泥工艺优化，v1.1。", "title_ko": "실습 가이드 — 시차 찾기 · 소프트센서", "series_ko": "AI를 활용한 시멘트 공정 최적화", "suggestedCitation_ko": "안상선 (2026). 실습 가이드 — 시차 찾기 · 소프트센서. AI를 활용한 시멘트 공정 최적화, v1.1.", "language": ["zh"], "translationOf": "practice_guide.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>撰写 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">简介</a>）· M-Robo 公司 CEO · Ahn Sangsun</p>
+  <p>所有数据和结果均为教学用虚拟值。不得用于实际水泥强度合格判定。</p>
+</div></footer>
+<script>
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){
+  var t=document.getElementById(b.dataset.c).innerText;
+  function ok(){b.textContent='已复制';b.classList.add('ok');setTimeout(function(){b.textContent='复制';b.classList.remove('ok');},1400);}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok).catch(fb);}else fb();
+  function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(a);}
+});});
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body></html>

@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="ru"><head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "practice_guide.html", "en": "practice_guide.en.html", "zh": "practice_guide.zh.html", "ja": "practice_guide.ja.html", "uz": "practice_guide.uz.html", "ru": "practice_guide.ru.html", "vi": "practice_guide.vi.html"}, "cur": "ru", "auto": true, "key": "ai_for_cement_produce_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Руководство по практике — поиск задержки · программный датчик</title>
+<meta name="description" content="Руководство по практике к главам 8–9 курса «Оптимизация процесса производства цемента с ИИ», версия 1.1 — поячеечный поиск задержки и создание программного датчика в Colab, скачивание данных и открытие ноутбука.">
+<meta property="og:title" content="Руководство по практике — поиск задержки · программный датчик"><meta property="og:image" content="https://adminmrobo.github.io/AI_for_cement_produce/ch08_timeseries_lag_preprocessing/img/COVER_og.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#13141f;--panel:#1c1e2d;--panel2:#25283a;--rule:#363a52;--text:#eceaf3;--muted:#9d9bb8;--gfp:#5ee39c;--amber:#f1b646;--info:#82b8ff;--eye:#f0604d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.8}
+h1,h2,h3,p,li,td{word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--info)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+header{padding:44px 0 28px;border-bottom:1px solid var(--rule);background:linear-gradient(160deg,#1b1533,#13141f)}
+.eyebrow{color:var(--gfp);font-weight:700;font-size:14px}
+h1{font-size:clamp(26px,4.4vw,42px);line-height:1.2;margin:.2em 0 .3em}
+.lead{color:#d7d5e6;max-width:760px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0 6px}
+.dl a{display:block;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--text)}
+.dl a:hover{border-color:var(--gfp)}
+.dl b{display:block;color:var(--gfp)}.dl a.pri{border-color:rgba(94,227,156,.7);background:rgba(94,227,156,.08)}
+.dl small{color:var(--muted);font-size:13.5px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+nav.toc a{font-size:13.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--panel2);color:#d7d5e6;text-decoration:none}
+main{padding:20px 0 60px}
+main h2{font-size:clamp(20px,2.8vw,26px);margin:48px 0 10px;padding-top:10px;border-top:1px solid var(--rule)}
+main h3{font-size:18px;margin:28px 0 8px}
+main p strong{color:var(--amber)}
+blockquote{margin:12px 0;padding:8px 14px;background:rgba(130,184,255,.07);border-left:3px solid var(--info);border-radius:8px}
+blockquote p{margin:.3em 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--panel2);border-radius:5px;padding:1px 5px}
+.code{position:relative;margin:10px 0 16px}
+.code pre{margin:0;background:#0f1019;border:1px solid var(--rule);border-radius:12px;padding:14px 16px;overflow-x:auto;line-height:1.55}
+.code pre code{background:none;padding:0;color:#cfe8ff;font-size:13.5px}
+.cp{position:absolute;top:8px;right:8px;background:var(--panel2);color:var(--text);border:1px solid var(--rule);border-radius:999px;padding:3px 12px;font:inherit;font-size:13px;cursor:pointer}
+.cp.ok{border-color:var(--gfp);color:var(--gfp)}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+th,td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:500;background:var(--panel2)}
+hr{border:0;border-top:1px dashed var(--rule);margin:28px 0}
+.fix{background:rgba(240,96,77,.08);border:1px solid rgba(240,96,77,.5);border-radius:14px;padding:12px 16px;margin:16px 0}
+.fix b{color:#ff9d90}
+footer{padding:24px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--rule)}
+</style><!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --><!-- lab-kg:head -->
+<meta name="citation_title" content="Руководство по практике — поиск задержки · программный датчик">
+<meta name="dc.title" content="Руководство по практике — поиск задержки · программный датчик">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Оптимизация процесса производства цемента с использованием ИИ">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="practice_guide.html"><link rel="alternate" hreflang="en" href="practice_guide.en.html"><link rel="alternate" hreflang="zh-CN" href="practice_guide.zh.html"><link rel="alternate" hreflang="ja" href="practice_guide.ja.html"><link rel="alternate" hreflang="uz" href="practice_guide.uz.html"><link rel="alternate" hreflang="ru" href="practice_guide.ru.html"><link rel="alternate" hreflang="vi" href="practice_guide.vi.html"><link rel="alternate" hreflang="x-default" href="practice_guide.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<header><div class="wrap">
+  <p style="margin:0 0 6px;font-size:14px"><a href="../" style="color:var(--gfp);text-decoration:none">← Оглавление курса</a> · <a href="index.html" style="color:var(--gfp);text-decoration:none">Оглавление 8 недели</a> · <a href="../ch09_soft_sensor_validation/" style="color:var(--gfp);text-decoration:none">Оглавление 9 недели</a></p>
+  <div class="eyebrow">Оптимизация процесса производства цемента с ИИ · 8 · практика 9</div>
+  <h1>Руководство по практике — поиск задержки · программный датчик</h1>
+  <p class="lead">Копируйте и запускайте ячейки по одной в Google Colab, следуя руководству. Проще всего нажать «Открыть в Colab» ниже. Данные ноутбук читает прямо с сайта курса, загружать их отдельно не нужно.</p>
+  <div class="dl">
+    <a class="pri" href="https://colab.research.google.com/github/adminmrobo/AI_for_cement_produce/blob/main/ch08_timeseries_lag_preprocessing/practice_guide.ipynb" target="_blank" rel="noopener"><b>▶ Открыть сразу в Colab</b><small>Когда блокнот откроется, жмите Shift+Enter сверху вниз</small></a>
+    <a href="practice_guide.ipynb" download><b>⬇ Скачать блокнот</b><small>practice_guide.ipynb · открыть в Colab или Jupyter</small></a>
+    <a href="data/cement-practice-data.csv" download><b>⬇ Скачать данные</b><small>cement-practice-data.csv · 4 320 строк · если нет интернета</small></a>
+    <a href="docs/practice-guide_v1.1_fixed.md" download><b>⬇ Исходный текст руководства (md)</b><small>исправленная версия v1.1 · ячейки в том же порядке</small></a>
+  </div>
+  <div class="fix"><b>Что исправлено в v1.1</b> — ячейка 2: чтение данных по адресу без загрузки файла · ячейка 6: сначала сдвиг в таблице 1 мин., затем выбор строк качества (корреляция на 37 мин. 0.048 → 0.998) · ячейка 13: поиск начала теста по позиции (6 строк обучения → 206). Подробная таблица внизу.</div>
+  <p class="lead" style="font-size:15px">Исходник до правок: <a href="docs/practice-guide_v1.0_original.md" download>md v1.0</a><br>Страницы пояснений: <a href="process_lag.html">Гл. 8 «Температуру изменили, так почему качество меняется позже?»</a> · <a href="../ch09_soft_sensor_validation/soft_sensor.html">Гл. 9 «Можно ли узнать качество, не дожидаясь результатов испытания?»</a></p>
+  <nav class="toc" aria-label="Оглавление руководства"><a href="#s1">1. Что понадобится</a><a href="#s2">2. Начало: библиотеки и загрузка данных</a><a href="#s3">3. Приведение столбца времени (связано со слайдом 22)</a><a href="#s4">4. Поиск задержки: найдём 37 минут (связано со слайдами 13–16)</a><a href="#s5">5. Проверка режима работы (связано со слайдами 17–20)</a><a href="#s6">6. Создание сдвинутых переменных (связано со слайдами 29–30)</a><a href="#s7">7. Обучение программного датчика + сравнение двух разбиений (связано со слайдами 33–47)</a><a href="#s8">8. Как формулировать вывод</a><a href="#s9">9. Пример промпта для ИИ, если просите собрать ноутбук</a><a href="#s10">Что исправлено в v1.1 (2026-11-10, требует подтверждения автора)</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<blockquote>
+<p>Руководство следует практическим слайдам лекции (21–23 и 45–47).
+Копируйте и запускайте по ячейкам в Google Colab. Код <strong>без функций (def) и без циклов (for)</strong>: каждая строка выполняется по порядку.
+Все данные — <strong>учебные условные данные</strong>. Это не реальные заводские показатели, и результаты могут немного отличаться в разных средах запуска.</p>
+</blockquote>
+<hr />
+<h2 id="s1">1. Что понадобится</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Пункт</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cement-practice-data.csv</code></td>
+<td>Файл данных практики. Ячейка 2 читает его с сайта курса, отдельно скачивать не нужно (если интернет недоступен, скачайте и загрузите через ячейку 2-B)</td>
+</tr>
+<tr>
+<td>Google Colab</td>
+<td>Откройте colab.research.google.com и создайте новый ноутбук</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Что в данных (словарь переменных)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Переменная</th>
+<th>Значение</th>
+<th>Единица</th>
+<th>Частота записи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>time</code></td>
+<td>Момент измерения</td>
+<td>—</td>
+<td>1 мин</td>
+</tr>
+<tr>
+<td><code>kiln_temp</code></td>
+<td>Температура печи (клинкерной)</td>
+<td>°C</td>
+<td>1 мин</td>
+</tr>
+<tr>
+<td><code>o2_pct</code></td>
+<td>Содержание кислорода в газе</td>
+<td>%</td>
+<td>1 мин</td>
+</tr>
+<tr>
+<td><code>mill_kwh</code></td>
+<td>Мощность помола</td>
+<td>kWh/t</td>
+<td>5 мин (остальное пусто)</td>
+</tr>
+<tr>
+<td><code>operation_state</code></td>
+<td>Режим работы</td>
+<td>RUN / STOP / STARTUP</td>
+<td>1 мин</td>
+</tr>
+<tr>
+<td><code>quality_index</code></td>
+<td>Учебный ранний показатель качества</td>
+<td>баллы</td>
+<td>15 мин (остальное пусто)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Два важных различения</strong></p>
+<ul>
+<li>Строка, где <code>quality_index</code> пуст, означает <strong>что не измеряли</strong>, а не что качество плохое.</li>
+<li>Скрытая настройка данных: при устойчивой работе (RUN) изменение температуры отражается в сигнале качества с задержкой <strong>около 37 минут</strong>. Это допущение симуляции, а не реальный завод — цель практики в том, чтобы <em>найти это значение по данным</em>.</li>
+</ul>
+<hr />
+<h2 id="s2">2. Начало: библиотеки и загрузка данных</h2>
+<p><strong>Ячейка 1 — библиотеки</strong></p>
+<div class="code"><button class="cp" data-c="c1" aria-label="Копировать код">Копировать</button><pre id="c1"><code>import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error
+</code></pre></div>
+<p><strong>Ячейка 2 — загрузка данных (по адресу)</strong></p>
+<p>Загружать ничего не нужно: данные читаются прямо с сайта курса.</p>
+<div class="code"><button class="cp" data-c="c2" aria-label="Копировать код">Копировать</button><pre id="c2"><code>DATA_URL = &quot;https://adminmrobo.github.io/AI_for_cement_produce/ch08_timeseries_lag_preprocessing/data/cement-practice-data.csv&quot;
+df = pd.read_csv(DATA_URL)
+print(df.shape)   # если вывелось (4320, 6) — всё в порядке
+df.head()
+</code></pre></div>
+<p><strong>Ячейка 2-B — только если интернет недоступен: загрузка файла</strong></p>
+<p>Если предыдущая ячейка выдала ошибку, скачайте CSV через «Скачать данные» на сайте курса и запустите эту ячейку для загрузки.
+<strong>Под любым именем файла</strong> он будет найден автоматически.</p>
+<div class="code"><button class="cp" data-c="c3" aria-label="Копировать код">Копировать</button><pre id="c3"><code>from google.colab import files
+
+uploaded = files.upload()
+# ищем в списке загруженных файлов имя с расширением .csv
+csv_name = [f for f in uploaded if f.lower().endswith(&quot;.csv&quot;)][0]
+print(&quot;Загружаемый файл:&quot;, csv_name)
+
+df = pd.read_csv(csv_name)
+print(df.shape)
+df.head()
+</code></pre></div>
+<blockquote>
+<p>💡 Если запускаете jupyter на своём компьютере, замените на <code>df = pd.read_csv("ваше_имя_файла.csv")</code>.</p>
+</blockquote>
+<hr />
+<h2 id="s3">3. Приведение столбца времени (связано со слайдом 22)</h2>
+<p><strong>Ячейка 3 — превращаем текст в настоящее время</strong></p>
+<div class="code"><button class="cp" data-c="c4" aria-label="Копировать код">Копировать</button><pre id="c4"><code>df[&quot;time&quot;] = pd.to_datetime(df[&quot;time&quot;])
+df = df.sort_values(&quot;time&quot;).reset_index(drop=True)
+print(df[[&quot;time&quot;, &quot;kiln_temp&quot;, &quot;operation_state&quot;]].head())
+print(&quot;начало:&quot;, df[&quot;time&quot;].min(), &quot; конец:&quot;, df[&quot;time&quot;].max())
+</code></pre></div>
+<p><strong>Ячейка 4 — проверяем интервалы записи</strong></p>
+<div class="code"><button class="cp" data-c="c5" aria-label="Копировать код">Копировать</button><pre id="c5"><code>gaps = df[&quot;time&quot;].diff().dropna()
+print(gaps.value_counts().head())   # в основном должно быть 1 минута
+</code></pre></div>
+<blockquote>
+<p>⚠️ Если здесь интервал не равен 1 минуте, то <code>shift(37)</code> ниже уже не будет означать 37 минут.
+Важно сначала проверить эту ячейку.</p>
+</blockquote>
+<p><strong>Ячейка 5 — смотрим ход температуры</strong></p>
+<div class="code"><button class="cp" data-c="c6" aria-label="Копировать код">Копировать</button><pre id="c6"><code>part = df.iloc[500:900]
+plt.figure(figsize=(12, 3.5))
+plt.plot(part[&quot;time&quot;], part[&quot;kiln_temp&quot;], color=&quot;#028090&quot;)
+plt.title(&quot;Kiln temperature (first hours)&quot;)
+plt.xlabel(&quot;Time&quot;)
+plt.ylabel(&quot;Temperature (C)&quot;)
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+</code></pre></div>
+<hr />
+<h2 id="s4">4. Поиск задержки: найдём 37 минут (связано со слайдами 13–16)</h2>
+<p>Качество измеряется каждые 15 минут, поэтому сравниваем несколько кандидатов задержки напрямую.
+Без циклов: считаем <strong>по одной строке на каждого кандидата</strong>.</p>
+<p><strong>Ячейка 6 — корреляция по кандидатам задержки</strong></p>
+<div class="code"><button class="cp" data-c="c7" aria-label="Копировать код">Копировать</button><pre id="c7"><code>q = df[df[&quot;quality_index&quot;].notna()]          # 품질이 있는 줄의 &quot;위치&quot;만 기억 (표는 1분 간격 그대로)
+
+# 1분 표(df)에서 먼저 옮긴 뒤 → 품질 줄 위치만 골라 상관 계산 (반복문 없이)
+# (v1.0은 q에서 shift해서 1줄 = 15분이 되어 shift(37) = 555분이었음)
+r0   = df[&quot;kiln_temp&quot;].shift(0)[q.index].corr(q[&quot;quality_index&quot;])
+r15  = df[&quot;kiln_temp&quot;].shift(15)[q.index].corr(q[&quot;quality_index&quot;])
+r20  = df[&quot;kiln_temp&quot;].shift(20)[q.index].corr(q[&quot;quality_index&quot;])
+r30  = df[&quot;kiln_temp&quot;].shift(30)[q.index].corr(q[&quot;quality_index&quot;])
+r37  = df[&quot;kiln_temp&quot;].shift(37)[q.index].corr(q[&quot;quality_index&quot;])
+r45  = df[&quot;kiln_temp&quot;].shift(45)[q.index].corr(q[&quot;quality_index&quot;])
+r50  = df[&quot;kiln_temp&quot;].shift(50)[q.index].corr(q[&quot;quality_index&quot;])
+r60  = df[&quot;kiln_temp&quot;].shift(60)[q.index].corr(q[&quot;quality_index&quot;])
+
+lag_table = pd.DataFrame({
+    &quot;lag_min&quot;: [0, 15, 20, 30, 37, 45, 50, 60],
+    &quot;correlation&quot;: [r0, r15, r20, r30, r37, r45, r50, r60],
+}).round(3)
+lag_table
+</code></pre></div>
+<blockquote>
+<p>📌 <strong>На что смотреть:</strong> при какой задержке корреляция максимальна?
+По качеству с шагом 15 минут число ровно 37 может не выделиться.
+Честная формулировка — «примерно 30–45 минут».</p>
+<p>✅ Справочно (перезапуск v1.1): 0 мин 0.133 · 15 мин 0.619 · 20 мин 0.790 · 30 мин 0.972 · <strong>37 мин 0.998</strong> · 45 мин 0.973 · 50 мин 0.941 · 60 мин 0.865.
+Если взять только строки нормальной работы без влияния остановок и повторных запусков, то на 37 мин получаем 0.985, и это всё равно максимум (см. ячейку 10).</p>
+</blockquote>
+<p><strong>Ячейка 7 — рисуем кривую задержки</strong></p>
+<div class="code"><button class="cp" data-c="c8" aria-label="Копировать код">Копировать</button><pre id="c8"><code>plt.figure(figsize=(9, 4))
+plt.plot(lag_table[&quot;lag_min&quot;], lag_table[&quot;correlation&quot;], marker=&quot;o&quot;, color=&quot;#028090&quot;)
+best = lag_table.loc[lag_table[&quot;correlation&quot;].idxmax(), &quot;lag_min&quot;]
+plt.axvline(best, linestyle=&quot;--&quot;, color=&quot;#D98E22&quot;, label=f&quot;Best candidate: {int(best)} min&quot;)
+plt.title(&quot;Lag search (educational simulation)&quot;)
+plt.xlabel(&quot;Lag (minutes)&quot;)
+plt.ylabel(&quot;Correlation with quality_index&quot;)
+plt.legend()
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+</code></pre></div>
+<hr />
+<h2 id="s5">5. Проверка режима работы (связано со слайдами 17–20)</h2>
+<p><strong>Ячейка 8 — распределение по режимам и ход температуры</strong></p>
+<div class="code"><button class="cp" data-c="c9" aria-label="Копировать код">Копировать</button><pre id="c9"><code>print(df[&quot;operation_state&quot;].value_counts())
+
+fig, ax = plt.subplots(figsize=(14, 4))
+ax.plot(df[&quot;time&quot;], df[&quot;kiln_temp&quot;], color=&quot;#028090&quot;, linewidth=1)
+stop_mask = df[&quot;operation_state&quot;] == &quot;STOP&quot;
+ax.fill_between(df[&quot;time&quot;], 850, 950, where=stop_mask, color=&quot;#B9C4C4&quot;, alpha=0.7, label=&quot;STOP&quot;)
+startup_mask = df[&quot;operation_state&quot;] == &quot;STARTUP&quot;
+ax.fill_between(df[&quot;time&quot;], 850, 1500, where=startup_mask, color=&quot;#FBF1DF&quot;, alpha=0.9, label=&quot;STARTUP&quot;)
+ax.set(title=&quot;Kiln temperature with operation states&quot;, xlabel=&quot;Time&quot;, ylabel=&quot;Temperature (C)&quot;)
+ax.legend()
+plt.tight_layout()
+plt.show()
+</code></pre></div>
+<blockquote>
+<p>🔍 Во время остановки (STOP) температура падает примерно до 900 °C.
+Нельзя считать это «нулевым качеством» — это <strong>время, когда завод не производил</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="s6">6. Создание сдвинутых переменных (связано со слайдами 29–30)</h2>
+<p><strong>Ячейка 9 — создаём столбцы прошлых значений</strong></p>
+<div class="code"><button class="cp" data-c="c10" aria-label="Копировать код">Копировать</button><pre id="c10"><code>s = df.sort_values(&quot;time&quot;).reset_index(drop=True).copy()
+s[&quot;temp_lag37&quot;] = s[&quot;kiln_temp&quot;].shift(37)
+s[&quot;o2_lag37&quot;] = s[&quot;o2_pct&quot;].shift(37)
+s[&quot;state_lag37&quot;] = s[&quot;operation_state&quot;].shift(37)
+s[&quot;temp_mean10_lag37&quot;] = s[&quot;kiln_temp&quot;].shift(37).rolling(10).mean()
+s.tail()
+</code></pre></div>
+<blockquote>
+<p>⚠️ <code>shift(37)</code> предполагает <strong>шаг 1 минута</strong>. Мы проверили это в ячейке 4, поэтому здесь можно использовать.</p>
+</blockquote>
+<p><strong>Ячейка 10 — таблица для обучения (только RUN, и сейчас и 37 минут назад)</strong></p>
+<div class="code"><button class="cp" data-c="c11" aria-label="Копировать код">Копировать</button><pre id="c11"><code>train_rows = s.dropna(subset=[&quot;quality_index&quot;]).copy()
+train_rows = train_rows[(train_rows[&quot;operation_state&quot;] == &quot;RUN&quot;) &amp;
+                        (train_rows[&quot;state_lag37&quot;] == &quot;RUN&quot;)]
+features = [&quot;temp_lag37&quot;, &quot;o2_lag37&quot;, &quot;temp_mean10_lag37&quot;]
+train_rows = train_rows.dropna(subset=features + [&quot;quality_index&quot;])
+X = train_rows[features]
+y = train_rows[&quot;quality_index&quot;]
+print(&quot;строк для обучения:&quot;, len(X))
+X.head()
+</code></pre></div>
+<blockquote>
+<p>💡 Даже если момент качества в RUN, строки, где датчик 37 минут назад был в STOP, исключаются.
+Чтобы узнать, сколько исключено: <code>len(s.dropna(subset=['quality_index'])) - len(X)</code>.</p>
+</blockquote>
+<hr />
+<h2 id="s7">7. Обучение программного датчика + сравнение двух разбиений (связано со слайдами 33–47)</h2>
+<p><strong>Ячейка 11 — общие настройки модели</strong></p>
+<div class="code"><button class="cp" data-c="c12" aria-label="Копировать код">Копировать</button><pre id="c12"><code>model_kw = dict(n_estimators=120, min_samples_leaf=4, random_state=42, n_jobs=-1)
+</code></pre></div>
+<p><strong>Ячейка 12 — эксперимент A: случайное разбиение (для сравнения)</strong></p>
+<div class="code"><button class="cp" data-c="c13" aria-label="Копировать код">Копировать</button><pre id="c13"><code>Xr_tr, Xr_te, yr_tr, yr_te = train_test_split(X, y, test_size=0.2, random_state=42, shuffle=True)
+model_a = RandomForestRegressor(**model_kw)
+model_a.fit(Xr_tr, yr_tr)
+pred_a = model_a.predict(Xr_te)
+mae_a = mean_absolute_error(yr_te, pred_a)
+print(&quot;Random split MAE:&quot;, round(mae_a, 3))
+</code></pre></div>
+<p><strong>Ячейка 13 — эксперимент B: разбиение по времени + зазор 60 минут (как на заводе)</strong></p>
+<div class="code"><button class="cp" data-c="c14" aria-label="Копировать код">Копировать</button><pre id="c14"><code>cut = int(len(train_rows) * 0.8)
+start_test_time = train_rows[&quot;time&quot;].iloc[cut]   # ищем по позиции (в v1.0 .loc[cut] искал по метке и брал 3/2 03:30)
+train_end_time = start_test_time - pd.Timedelta(minutes=60)
+
+train_mask = train_rows[&quot;time&quot;] &lt; train_end_time
+test_mask = train_rows[&quot;time&quot;] &gt;= start_test_time
+
+Xt_tr = train_rows.loc[train_mask, features]
+yt_tr = train_rows.loc[train_mask, &quot;quality_index&quot;]
+Xt_te = train_rows.loc[test_mask, features]
+yt_te = train_rows.loc[test_mask, &quot;quality_index&quot;]
+
+model_b = RandomForestRegressor(**model_kw)
+model_b.fit(Xt_tr, yt_tr)
+pred_b = model_b.predict(Xt_te)
+mae_b = mean_absolute_error(yt_te, pred_b)
+print(&quot;Chronological + gap MAE:&quot;, round(mae_b, 3))
+print(&quot;Training ends before:&quot;, train_end_time)
+print(&quot;Test starts at:&quot;, start_test_time)
+</code></pre></div>
+<p><strong>Ячейка 14 — сравнительная таблица результатов</strong></p>
+<div class="code"><button class="cp" data-c="c15" aria-label="Копировать код">Копировать</button><pre id="c15"><code>report = pd.DataFrame({
+    &quot;split_method&quot;: [&quot;Random shuffle&quot;, &quot;Chronological + 60min gap&quot;],
+    &quot;test_mae&quot;: [round(mae_a, 3), round(mae_b, 3)],
+    &quot;test_count&quot;: [len(yr_te), len(yt_te)],
+})
+report
+</code></pre></div>
+<p><strong>Ячейка 15 — график фактических и предсказанных значений будущего периода</strong></p>
+<div class="code"><button class="cp" data-c="c16" aria-label="Копировать код">Копировать</button><pre id="c16"><code>plt.figure(figsize=(12, 4))
+plt.plot(train_rows.loc[test_mask, &quot;time&quot;], yt_te, color=&quot;#028090&quot;, linewidth=2, label=&quot;Actual&quot;)
+plt.plot(train_rows.loc[test_mask, &quot;time&quot;], pred_b, color=&quot;#D98E22&quot;, linewidth=1.5, alpha=0.85, label=&quot;Predicted&quot;)
+plt.title(&quot;Future-period soft sensor validation&quot;)
+plt.xlabel(&quot;Time&quot;)
+plt.ylabel(&quot;Quality index (points)&quot;)
+plt.legend()
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+</code></pre></div>
+<hr />
+<h2 id="s8">8. Как формулировать вывод</h2>
+<ul>
+<li>Какой бы из двух MAE ни оказался больше, фраза <strong>«проверка по времени ближе к реальной эксплуатации»</strong> остаётся верной.</li>
+<li>Оценка при случайном разбиении может оказаться хуже или примерно такой же. Главное — не величина оценки, а то, <strong>имитирует ли схема проверки реальную эксплуатацию</strong>.</li>
+<li>Этот показатель качества — учебный условный. Его нельзя использовать для решения о прохождении цемента по прочности.</li>
+<li>Окончательным остаются результаты лабораторных испытаний и периодические сверки с измерениями.</li>
+</ul>
+<hr />
+<h2 id="s9">9. Пример промпта для ИИ, если просите собрать ноутбук</h2>
+<p>Если вы просите ИИ-инструмент (генерацию кода в Colab, чат-бота и т. п.) вместо написания кода самостоятельно, просите <strong>по одному шагу за раз</strong>.</p>
+<h3>Промпт ① — загрузка данных</h3>
+<blockquote>
+<p>Загрузи CSV-файл через pandas. Имя файла найди автоматически — первый .csv из загруженных мной. Столбец time — строка, преобразуй его в дату и время и отсортируй по возрастанию. Затем выведи распределение интервалов между соседними строками через time.diff(), чтобы проверить, что шаг записи действительно 1 минута. Пиши только плоский код, который выполняется по порядку, без определения функций и циклов for.</p>
+</blockquote>
+<h3>Промпт ② — поиск задержки</h3>
+<blockquote>
+<p>Возьми строки, где quality_index не пуст, и для каждого сдвига kiln_temp на 0, 15, 20, 30, 37, 45, 50 и 60 минут посчитай корреляцию с quality_index по одной строке на сдвиг. Сведи результат в таблицу с колонками lag_min и correlation, нарисуй линейный график этой таблицы. Подписи осей — на английском, в точке с наибольшей корреляцией проведи вертикальную пунктирную линию. Не используй for, пиши каждый кандидат отдельной строкой.</p>
+</blockquote>
+<h3>Промпт ③ — фильтрация по режиму</h3>
+<blockquote>
+<p>Напиши код, который оставляет только строки, где operation_state = RUN и одновременно state_lag37 (состояние 37 минут назад) тоже RUN. Подготовь три входные переменные: temp_lag37, o2_lag37, temp_mean10_lag37 (скользящее среднее за 10 минут по значениям 37 минут назад), и целевую переменную quality_index; строки с пропусками удали. Выведи число строк до и после удаления, чтобы было видно, сколько строк отброшено.</p>
+</blockquote>
+<h3>Промпт ④ — сравнение двух моделей</h3>
+<blockquote>
+<p>Создай две модели RandomForestRegressor с одинаковыми настройками (n_estimators=120, min_samples_leaf=4, random_state=42). Первую обучи на train_test_split(test_size=0.2, shuffle=True). Вторую — по времени: первые 80% на обучение, последние 20% на проверку, а между концом обучения и началом проверки оставь зазор 60 минут. Для каждой посчитай test MAE и выведи сравнительную таблицу с колонками методов, MAE и числом строк проверки. В конце нарисуй по оси времени фактические значения проверочного периода и предсказания второй модели. Подписи легенды — Actual / Predicted, на английском.</p>
+</blockquote>
+<h3>Советы по промптам</h3>
+<ul>
+<li><strong>Один промпт = одна ячейка.</strong> Если результат странный, переспросите только эту ячейку.</li>
+<li>Всегда добавляйте «без for» и «без def» — код читает новичок, поэтому это обязательное условие.</li>
+<li>Перед запуском сгенерированного ИИ кода <strong>сначала прочитайте часть вывода (print).</strong> Зная, какое значение хотите проверить, вы с большей вероятностью сами исправите ошибку, если она возникнет.</li>
+</ul>
+<hr />
+<hr />
+<h2 id="s10">v1.1 — что исправлено (2026-11-10, требует проверки автором)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ячейка</th>
+<th>v1.0</th>
+<th>v1.1</th>
+<th>разница в результате</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>В таблице только строк качества <code>q</code> вызов <code>shift(L)</code> → 1 строка = 15 мин, поэтому <code>shift(37)</code> = 555 мин</td>
+<td>В минутной таблице <code>df</code> сначала выполните <code>shift(L)</code>, затем выберите только строки качества (<code>q.index</code>) и посчитайте корреляцию</td>
+<td>корреляция при 37 минутах: 0.048 → 0.998</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Загрузка файла в Colab</td>
+<td>чтение напрямую с адреса сайта курса (загрузка — в альтернативной ячейке 2-B)</td>
+<td>шаг загрузки пропущен</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>train_rows.loc[cut, "time"]</code> — метка 210 = 2 марта 03:30</td>
+<td><code>train_rows["time"].iloc[cut]</code> — 210번째 줄 = 3월 4일 08:15</td>
+<td>обучение 6 строк · тест 253 строки · MAE 2.348 → обучение 206 строк · тест 53 строки · MAE 0.262</td>
+</tr>
+</tbody>
+</table></div>
+<p>Контрольные значения при повторном запуске (scikit-learn, те же настройки): случайное разбиение MAE 0.314 (тест 53 строки), разбиение по времени + зазор 60 минут MAE 0.262 (тест 53 строки), строк для обучения 263 (исключено 6).</p>
+<p><em>Учебные синтетические данные · v1.1 — распространяется вместе со слайдами курса</em></p>
+</div></main>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Здесь собраны понятия, методы, биологические аналогии, утверждения и открытые вопросы со страниц. Ищите, выбирайте пункт, чтобы увидеть связи с соседями, и переходите к тексту через «Открыть разбор».</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Скачайте индекс знаний вместе с источниками в виде файла. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) и объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch08_timeseries_lag_preprocessing__practice_guide", "nodes": [{"id": "lab:term/index", "type": "Term", "label": {"ko": "인덱스", "en": "index", "ru": "Индекс"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "data", "acct"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "책 뒤의 찾아보기처럼, 특정 열로 빨리 찾도록 미리 정리해 둔 구조.", "ru": "Структура, заранее упорядоченная по определённому столбцу для быстрого поиска — как предметный указатель в конце книги."}}, {"id": "lab:concept/lag", "type": "Concept", "label": {"ko": "시차(공정 지연)", "en": "lag / process delay", "ru": "Лаг (задержка процесса)"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ml", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "원인 변화가 결과에 나타나기까지의 시간. 항상 과거 방향.", "ru": "Время от изменения причины до появления результата. Всегда в прошлое."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt", "ru": "Промпт"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글.", "ru": "Текст, в котором объясняют ИИ, что нужно сделать."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "ru": "Состояние"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "dl", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.", "ru": "64-значный числовой вектор h, суммирующий прочитанное до текущего шага. На каждом шаге пересчитывается и перезаписывается."}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "ru": "Обучение"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/lag-search", "type": "Method", "label": {"ko": "시차 탐색(상관 비교)", "en": "lag search by correlation", "ru": "Поиск лага (сравнение корреляций)"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "원인 신호를 0~60분 옮기며 결과와의 상관을 재 꼭대기를 찾는 일.", "ru": "Сдвигаем сигнал причины на 0–60 минут и ищем вершину корреляции с результатом."}}, {"id": "lab:concept/correlation", "type": "Concept", "label": {"ko": "상관", "en": "Correlation", "ru": "Корреляция"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s4", "level": 1, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/random-split", "type": "Method", "label": {"ko": "무작위 분할", "en": "random train-test split", "ru": "случайное разбиение"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "ml", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "줄을 섞어 80/20으로 나누기. 연속 공정에선 과대평가 위험.", "ru": "Перемешать строки и разделить 80/20. В непрерывных процессах возможно завышение качества."}}, {"id": "lab:topic/keys-constraints", "type": "Topic", "label": {"ko": "키와 제약조건", "en": "Keys and constraints", "ru": "Ключи и ограничения"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting", "ru": "Промптинг"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ru": "рекуррентная нейронная сеть"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "ru": "Обучение"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/correlation", "type": "Topic", "label": {"ko": "상관", "en": "Correlation", "ru": "Корреляция"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/data-leakage", "type": "Topic", "label": {"ko": "데이터 누수", "en": "Data leakage", "ru": "Утечка данных"}, "page": "ch08_timeseries_lag_preprocessing__practice_guide", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:term/index", "p": "lab:broader", "o": "lab:topic/keys-constraints", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#s5", "confidence": "medium"}, {"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/correlation", "p": "lab:broader", "o": "lab:topic/correlation", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:method/random-split", "p": "lab:broader", "o": "lab:topic/data-leakage", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/lag", "p": "lab:relatedTo", "o": "lab:method/lag-search", "anchor": "#s4", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"실습 가이드 — 시차 찾기 · 소프트센서","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"AI를 활용한 시멘트 공정 최적화","schema:about":[{"@id":"lab:term/index"},{"@id":"lab:concept/lag"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/hidden-state"},{"@id":"lab:concept/training-development"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/index","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"인덱스","@language":"ko"},{"@value":"index","@language":"en"}],"skos:definition":[{"@value":"책 뒤의 찾아보기처럼, 특정 열로 빨리 찾도록 미리 정리해 둔 구조.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/keys-constraints"}],"skos:broader":[{"@id":"lab:topic/keys-constraints"}]},{"@id":"lab:concept/lag","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"시차(공정 지연)","@language":"ko"},{"@value":"lag / process delay","@language":"en"}],"skos:definition":[{"@value":"원인 변화가 결과에 나타나기까지의 시간. 항상 과거 방향.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s4","lab:relatedTo":[{"@id":"lab:method/lag-search"}],"skos:related":[{"@id":"lab:method/lag-search"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s5","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:method/lag-search","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"시차 탐색(상관 비교)","@language":"ko"},{"@value":"lag search by correlation","@language":"en"}],"skos:definition":[{"@value":"원인 신호를 0~60분 옮기며 결과와의 상관을 재 꼭대기를 찾는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s4"},{"@id":"lab:concept/correlation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/correlation"}],"skos:broader":[{"@id":"lab:topic/correlation"}]},{"@id":"lab:method/random-split","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"무작위 분할","@language":"ko"},{"@value":"random train-test split","@language":"en"}],"skos:definition":[{"@value":"줄을 섞어 80/20으로 나누기. 연속 공정에선 과대평가 위험.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/data-leakage"}],"skos:broader":[{"@id":"lab:topic/data-leakage"}]},{"@id":"lab:topic/keys-constraints","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"키와 제약조건","@language":"ko"},{"@value":"Keys and constraints","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"},{"@id":"lab:topic/correlation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"},{"@id":"lab:topic/data-leakage","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 누수","@language":"ko"},{"@value":"Data leakage","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08_timeseries_lag_preprocessing__practice_guide","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Руководство по практике — поиск задержки · программный датчик", "number": "04", "series": "Оптимизация процесса производства цемента с использованием ИИ", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/index", "lab:concept/lag", "lab:concept/prompt", "lab:concept/hidden-state", "lab:concept/training-development"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/AI_for_cement_produce/ch08_timeseries_lag_preprocessing/practice_guide.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ан Сансун (2026). Лабораторное руководство — поиск временного сдвига · программный датчик. Оптимизация процесса производства цемента с ИИ, v1.1.", "title_ko": "실습 가이드 — 시차 찾기 · 소프트센서", "series_ko": "AI를 활용한 시멘트 공정 최적화", "suggestedCitation_ko": "안상선 (2026). 실습 가이드 — 시차 찾기 · 소프트센서. AI를 활용한 시멘트 공정 최적화, v1.1.", "language": ["ru"], "translationOf": "practice_guide.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>Автор — Ан Сансун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">о себе</a>) · генеральный директор M-Robo · Ahn Sangsun</p>
+  <p>Все данные и результаты — учебные синтетические значения. Не используйте для реального решения о приёмке прочности цемента.</p>
+</div></footer>
+<script>
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){
+  var t=document.getElementById(b.dataset.c).innerText;
+  function ok(){b.textContent='Скопировано';b.classList.add('ok');setTimeout(function(){b.textContent='Копировать';b.classList.remove('ok');},1400);}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok).catch(fb);}else fb();
+  function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(a);}
+});});
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body></html>
